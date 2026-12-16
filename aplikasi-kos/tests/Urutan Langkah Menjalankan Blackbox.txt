@@ -1,0 +1,48 @@
+### Urutan Langkah Menjalankan Black-Box Testing (161/161 PASS)
+
+Pastikan layanan **MySQL** di aplikasi **Laragon** sudah dalam keadaan menyala (**Start**), dan library Python `requests` sudah terpasang.
+
+1. **Buka Tab Terminal 1 (Server Utama Aplikasi - Port 8080)**
+* Klik tombol **Terminal** di Laragon, masuk ke folder utama aplikasi, lalu nyalakan server lokal pertama:
+```cmd
+cd C:\laragon\www\aplikasi-kos
+php -S 127.0.0.1:8080
+
+```
+
+* Biarkan tab ini tetap menyala.
+
+
+
+2. **Buka Tab Terminal 2 (Server Simulasi Error DB - Port 8081)**
+* Klik tanda **`+`** di Terminal Laragon untuk membuka tab baru (biarkan pilihan `{cmd::Cmder}`), lalu jalankan server kedua dengan password database yang sengaja dibuat salah (khusus untuk skenario `BB-HA-08`):
+
+
+```cmd
+cd C:\laragon\www\aplikasi-kos
+set KOS_DB_PASS=passwordsalah&& php -S 127.0.0.1:8081
+
+```
+
+* Biarkan tab kedua ini juga tetap menyala.
+
+
+
+3. **Buka Tab Terminal 3 (Eksekusi Skrip Pengujian Black-Box)**
+* Klik tanda **`+`** lagi untuk membuka tab ketiga, arahkan ke folder `tests/blackbox`, lalu jalankan skrip pengujiannya:
+```cmd
+cd C:\laragon\www\aplikasi-kos\tests\blackbox
+python jalankan_blackbox.py
+
+```
+
+* Skrip akan otomatis mereset database dari `database/db_kos.sql`, menjalankan seluruh **161 test case** (Login, Kamar, Penghuni, Sewa, Pembayaran, Laporan, Hak Akses, dan Use Case), dan memperbarui file laporan `tests/hasil/blackbox_hasil.json` menjadi **161/161 PASS**.
+
+
+
+
+4. **Matikan Server Sementara Setelah Selesai**
+* Kembali ke **Tab Terminal 1** (port `8080`) dan **Tab Terminal 2** (port `8081`), tekan kombinasi tombol **`Ctrl + C`** di masing-masing tab untuk menghentikan server sementara, lalu ketik `exit` untuk menutup tabnya.
+
+
+Dengan urutan tersebut, seluruh hasil uji Black-Box beserta file laporannya di `tests/hasil/` siap didemonstrasikan ke dosen maupun diunggah ke repositori GitHub `sistem-pengelolaan-kos`.

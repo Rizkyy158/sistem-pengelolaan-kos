@@ -1,0 +1,99 @@
+Auth User
+ [x] User login kombinasi kondisi
+ [x] User lainnya
+ [x] Validasi login
+ [x] Validasi login berhasil dan tujuan
+ [x] Fungsi umum
+
+Kamar Controller
+ [x] Tambah berhasil
+ [x] Validasi gagal tidak menyimpan
+ [x] Validasi nomor ganda tambah dan ubah
+ [x] Ubah id tidak ada
+ [x] Ubah tanpa perubahan status
+ [x] Ubah status kamar tersedia
+ [x] Ubah status kamar yang disewa ditolak
+ [x] Ubah kamar disewa tanpa mengubah status boleh
+ [x] Model kamar
+ [x] Get data form
+
+Pembayaran Laporan
+ [x] Bayar berhasil belum lunas
+ [x] Bayar menjadi lunas
+ [x] Validasi setiap cabang
+ [x] Riwayat dan status penghuni
+ [x] Model pembayaran
+ [x] Laporan penghuni
+ [x] Laporan pembayaran
+ [x] Laporan pembayaran tanggal tidak valid
+ [x] Laporan jenis tidak valid
+
+Penghuni Controller
+ [x] Tambah tanpa akun
+ [x] Tambah dengan akun
+ [x] Validasi akun semua cabang
+ [x] Validasi data pokok
+ [x] Ubah id tidak ada
+ [x] Ubah penghuni tanpa akun dan dengan akun
+ [x] Ubah penghuni berakun tanpa dan dengan password baru
+ [x] Nik ganda mencegah pembuatan akun
+ [x] Pencarian
+ [x] Pencarian karakter khusus yang ada di data
+ [x] Get data form
+ [x] Model penghuni
+
+Sesi Dashboard
+ [x] Sesi token flash dan peran
+ [x] Verifikasi csrf token benar
+ [x] Dashboard
+ [x] Getter model
+
+Sewa Controller
+ [x] Validasi semua valid
+ [x] Validasi penghuni kosong dan tidak ada
+ [x] Validasi kamar dan tanggal
+ [x] Validasi urutan tanggal
+ [x] Simpan sewa berhasil
+ [x] Simpan sewa ditolak validasi
+ [x] Simpan sewa kamar tidak ada
+ [x] Simpan sewa kamar tidak tersedia with data set "Terisi"
+ [x] Simpan sewa kamar tidak tersedia with data set "Perbaikan"
+ [x] Simpan sewa total melebihi batas
+ [x] Simpan sewa total tepat di batas masih diterima
+ [x] Simpan sewa pelanggaran unique br 01
+ [x] Checkout berhasil
+ [x] Checkout tidak ada
+ [x] Checkout sudah selesai
+ [x] Get data sewa milik sendiri
+ [x] Get data sewa tanpa penghuni
+ [x] Get data form dan daftar
+
+Sewa Model
+ [x] Hitung total with data set "cabang d>0 false: tepat 3 bulan"
+ [x] Hitung total with data set "cabang d>0 true: 1 bulan + 1 hari"
+ [x] Hitung total with data set "max(1,..): selisih 0 bulan -> 1"
+ [x] Hitung total with data set "kurang dari sebulan (hari saja)"
+ [x] Hitung total with data set "lebih dari setahun (y*12)"
+ [x] Hitung total with data set "tanggal tidak ada di bulan tujuan"
+ [x] Tentukan status bayar with data set "bayar < total (kondisi false)"
+ [x] Tentukan status bayar with data set "bayar = total (batas, true)"
+ [x] Tentukan status bayar with data set "bayar > total (true)"
+ [x] Tentukan status bayar with data set "belum bayar sama sekali"
+ [x] Get status bayar dari database
+ [x] Get status bayar tanpa pembayaran memakai coalesce
+ [x] Kamar punya sewa aktif
+ [x] Check out
+ [x] Cari by id dan detail
+ [x] Buat sewa memakai total dari data
+
+Validator
+ [x] Wajib kosong dan terisi
+ [x] Satu field hanya satu pesan
+ [x] Panjang min dan maks
+ [x] Digit
+ [x] Angka positif
+ [x] Pilihan
+ [x] Tanggal
+ [x] Username
+ [x] Tolak jika
+

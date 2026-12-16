@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="whitebox/bootstrap.php" colors="false" cacheResult="false">
+  <testsuites>
+    <testsuite name="whitebox">
+      <directory suffix="Test.php">whitebox</directory>
+    </testsuite>
+  </testsuites>
+  <coverage processUncoveredFiles="false">
+    <include>
+      <directory suffix=".php">../src</directory>
+    </include>
+    <exclude>
+      <file>../src/bootstrap.php</file>
+    </exclude>
+  </coverage>
+</phpunit>
