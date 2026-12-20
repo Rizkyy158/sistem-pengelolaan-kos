@@ -25,7 +25,7 @@ class Validator
 
     private function nilai(string $field): string
     {
-        return trim((string) ($this->data[$field] ?? ''));
+        return teksInput($this->data[$field] ?? '');
     }
 
     private function tolak(string $field, string $pesan): void

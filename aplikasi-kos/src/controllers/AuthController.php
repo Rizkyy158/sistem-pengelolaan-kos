@@ -33,7 +33,7 @@ class AuthController
         }
 
         // Password tidak di-trim: spasi bisa menjadi bagian dari password.
-        if (!$this->user->login($data['username'], (string) $input['password'])) {
+        if (!$this->user->login($data['username'], is_string($input['password'] ?? null) ? $input['password'] : '')) {
             return hasil(false, 'Username atau password salah.');
         }
 

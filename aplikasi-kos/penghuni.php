@@ -20,7 +20,7 @@ $sedangUbah = !empty($asal);
 $punyaAkun  = $asal['punya_akun'] ?? false;
 
 // Pencarian berdasarkan nama atau nomor HP (SD-04).
-$kataKunci   = trim((string) ($_GET['q'] ?? ''));
+$kataKunci   = teksInput($_GET['q'] ?? '');
 $daftar      = $kontrol->cariPenghuni($kataKunci);
 
 tampilkanHeader('Data Penghuni', 'penghuni');

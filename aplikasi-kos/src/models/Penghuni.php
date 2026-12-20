@@ -77,7 +77,8 @@ class Penghuni extends ModelDasar
     /** Mencari penghuni berdasarkan nama atau nomor HP (FR-11). */
     public function cariPenghuni(string $kataKunci): array
     {
-        $pola = '%' . $kataKunci . '%';
+        // Karakter khusus LIKE (% _ \) dicari apa adanya, bukan sebagai wildcard.
+        $pola = '%' . addcslashes($kataKunci, '%_\\') . '%';
 
         return $this->ambilSemua(
             $this->sqlDaftar() . ' WHERE p.nama LIKE ? OR p.no_hp LIKE ? ORDER BY p.nama',

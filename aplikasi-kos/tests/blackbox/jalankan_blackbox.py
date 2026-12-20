@@ -820,6 +820,110 @@ def grup_use_case():
     cat("BB-UC-04", "UC", "Alur Penghuni", "Akun Penghuni login tetapi belum terhubung ke data penghuni", "Pesan 'belum terhubung', tanpa galat", akun_tanpa_penghuni)
 
 
+# ======================================================================
+# 9. PERAWATAN (Tugas 14) - regresi untuk perbaikan corrective dan fitur perfective
+# ======================================================================
+def grup_perawatan():
+    reset_db()
+    a = admin()
+
+    def array_ditolak(kode, input_, path, form, tabel, kolom, gejala):
+        def uji():
+            sebelum = n(tabel)
+            r = a.post(path, form)
+            sesudah = n(tabel)
+            ada = n(tabel, f"{kolom}='Array'")
+            if r.status_code >= 500:
+                return f"HTTP {r.status_code}", False
+            return f"Jumlah baris {sebelum}->{sesudah}; baris berisi 'Array' = {ada}", ada == "0" and sesudah == sebelum and ditolak(r)
+        cat(kode, "EP", "Perawatan Corrective", input_, "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (" + gejala + ")", uji)
+
+    array_ditolak("BB-MN-01", "Nomor kamar dikirim sebagai array (nomor[]=x)", "/kamar.php",
+                  {"id_kamar": "", "nomor[]": "x", "tipe": "Standar", "harga": "800000", "status": "Tersedia"}, "kamar", "nomor", "nomor kamar 'Array'")
+    array_ditolak("BB-MN-02", "Tipe kamar dikirim sebagai array (tipe[]=x)", "/kamar.php",
+                  {"id_kamar": "", "nomor": "MN02", "tipe[]": "x", "harga": "800000", "status": "Tersedia"}, "kamar", "tipe", "tipe 'Array'")
+    array_ditolak("BB-MN-03", "Nama penghuni dikirim sebagai array (nama[]=x)", "/penghuni.php",
+                  {"id_penghuni": "", "nama[]": "x", "nik": "3578016501990101", "no_hp": "081200000101", "alamat": "Jl. A"}, "penghuni", "nama", "nama 'Array'")
+    array_ditolak("BB-MN-04", "Alamat penghuni dikirim sebagai array (alamat[]=x)", "/penghuni.php",
+                  {"id_penghuni": "", "nama": "Uji Array", "nik": "3578016501990102", "no_hp": "081200000102", "alamat[]": "x"}, "penghuni", "alamat", "alamat 'Array'")
+
+    def keterangan_array():
+        sebelum = n("pembayaran")
+        r = a.post("/pembayaran.php", {"id_sewa": "2", "tanggal": "2026-12-01", "nominal": "1000", "keterangan[]": "x"})
+        ada = n("pembayaran", "keterangan='Array'")
+        return f"Pembayaran {sebelum}->{n('pembayaran')}; keterangan 'Array' = {ada}", r.status_code < 500 and ada == "0"
+    cat("BB-MN-05", "EP", "Perawatan Corrective", "Keterangan pembayaran dikirim sebagai array (keterangan[]=x)",
+        "Tidak ada data berisi teks 'Array' (ditolak atau dikosongkan)", keterangan_array)
+
+    def sewa_array():
+        sebelum = n("sewa")
+        r = a.post("/sewa.php", {"aksi": "simpan", "id_penghuni[]": "1", "id_kamar": "3", "mulai": "2027-01-01", "selesai": "2027-02-01"})
+        return f"Sewa {sebelum}->{n('sewa')}", r.status_code < 500 and n("sewa") == sebelum and ditolak(r)
+    cat("BB-MN-06", "EP", "Perawatan Corrective", "Penghuni pada transaksi sewa dikirim sebagai array (id_penghuni[]=1)",
+        "Ditolak dengan pesan galat, tidak ada sewa baru", sewa_array)
+
+    def cari_array():
+        r = a.get("/penghuni.php", params={"q[]": "x"})
+        return f"HTTP {r.status_code}; tampil teks 'Array' = {'ya' if '>Array<' in r.text or 'value=\"Array\"' in r.text else 'tidak'}", \
+            r.status_code == 200 and 'value="Array"' not in r.text
+    cat("BB-MN-07", "EP", "Perawatan Corrective", "Pencarian penghuni dengan q[]=x pada URL", "Halaman tampil normal; kolom pencarian tidak berisi 'Array'", cari_array)
+
+    def laporan_array():
+        r = a.get("/laporan.php", params={"jenis": "pembayaran", "awal[]": "x", "akhir": "2026-12-31"})
+        return f"HTTP {r.status_code}; " + ("pesan galat tampil" if ditolak(r) else "tanpa pesan galat"), r.status_code == 200 and ditolak(r)
+    cat("BB-MN-08", "EP", "Perawatan Corrective", "Laporan pembayaran dengan awal[]=x pada URL", "Ditolak dengan pesan galat periode", laporan_array)
+
+    def login_array():
+        k = Klien(); k.get("/login.php")
+        r = k.post("/login.php", {"username[]": "admin", "password": "admin123"})
+        return f"URL akhir {r.url.replace(BASE, '')}", r.status_code < 500 and "/login.php" in r.url
+    cat("BB-MN-09", "EP", "Perawatan Corrective", "Login dengan username dikirim sebagai array", "Ditolak, tetap di halaman login", login_array)
+
+    def penghuni_valid_tetap_bisa():
+        r = a.post("/penghuni.php", {"id_penghuni": "", "nama": "Uji Normal", "nik": "3578016501990103", "no_hp": "081200000103", "alamat": "Jl. Normal"})
+        return "Data normal tetap tersimpan" if diterima(r) else "Data normal ditolak", diterima(r)
+    cat("BB-MN-10", "EP", "Perawatan Corrective", "Regresi: penghuni dengan isian normal", "Tetap tersimpan setelah perbaikan", penghuni_valid_tetap_bisa)
+
+    # --- Perfective MNT-P1: tunggakan di Dashboard (FR-25) ---
+    reset_db()
+    a = admin()
+    def dash():
+        return a.get("/dashboard.php").text
+
+    def tile_awal():
+        t = dash()
+        return "Sewa Belum Lunas dan Total Tunggakan tampil", ("Sewa Belum Lunas" in t and "Total Tunggakan" in t and "Rp 800.000" in t)
+    cat("BB-MN-11", "UC", "Perawatan Perfective", "Admin membuka Dashboard pada data awal (1 sewa belum lunas, sisa 800.000)",
+        "Tampil tile 'Sewa Belum Lunas' = 1 dan 'Total Tunggakan' = Rp 800.000", tile_awal)
+
+    def tile_turun():
+        a.post("/pembayaran.php", {"id_sewa": "2", "tanggal": "2026-12-01", "nominal": "300000", "keterangan": "cicil"})
+        t = dash()
+        return "Tunggakan menjadi Rp 500.000", "Rp 500.000" in t and "Rp 800.000" not in t
+    cat("BB-MN-12", "UC", "Perawatan Perfective", "Catat pembayaran sebagian 300.000 lalu buka Dashboard",
+        "Total Tunggakan turun menjadi Rp 500.000", tile_turun)
+
+    def tile_nol():
+        a.post("/pembayaran.php", {"id_sewa": "2", "tanggal": "2026-12-02", "nominal": "500000", "keterangan": "lunas"})
+        t = dash()
+        return "Tunggakan Rp 0", "Rp 0" in t
+    cat("BB-MN-13", "UC", "Perawatan Perfective", "Lunasi sisa 500.000 lalu buka Dashboard",
+        "Total Tunggakan menjadi Rp 0", tile_nol)
+
+    def tile_konsisten():
+        reset_db(); b = admin()
+        b.post("/sewa.php", {"aksi": "simpan", "id_penghuni": "3", "id_kamar": "3", "mulai": "2027-01-01", "selesai": "2027-02-01"})
+        t = b.get("/dashboard.php").text
+        return "Sewa baru Rp 1.200.000 ikut dihitung (total 2.000.000)", "Rp 2.000.000" in t
+    cat("BB-MN-14", "UC", "Perawatan Perfective", "Buat sewa baru (1 bulan, 1.200.000) tanpa bayar lalu buka Dashboard",
+        "Tunggakan = 800.000 + 1.200.000 = Rp 2.000.000", tile_konsisten)
+
+    def penghuni_tak_lihat():
+        k = penghuni(); r = k.get("/dashboard.php", allow_redirects=True)
+        return f"URL akhir {r.url.replace(BASE, '')}", "Total Tunggakan" not in r.text
+    cat("BB-MN-15", "UC", "Perawatan Perfective", "Penghuni mencoba membuka Dashboard", "Ditolak/dialihkan; angka tunggakan tidak bocor", penghuni_tak_lihat)
+
+
 def main():
     grup_login()
     grup_kamar()
@@ -829,6 +933,7 @@ def main():
     grup_laporan()
     grup_akses()
     grup_use_case()
+    grup_perawatan()
     reset_db()
 
     lulus = sum(1 for h in HASIL if h["hasil"] == "PASS")

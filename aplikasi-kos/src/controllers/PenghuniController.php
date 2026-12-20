@@ -69,7 +69,7 @@ class PenghuniController
     public function simpanPenghuni(array $input): array
     {
         $data        = bersihkanInput($input, ['id_penghuni', 'nama', 'nik', 'no_hp', 'alamat', 'username']);
-        $password    = (string) ($input['password'] ?? '');
+        $password    = is_string($input['password'] ?? null) ? $input['password'] : '';
         $idPenghuni  = (int) $data['id_penghuni'];
         $lama        = $idPenghuni > 0 ? $this->penghuni->cariById($idPenghuni) : null;
 

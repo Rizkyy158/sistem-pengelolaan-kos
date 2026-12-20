@@ -169,6 +169,24 @@ class Sewa extends ModelDasar
         );
     }
 
+    /**
+     * Ringkasan tunggakan untuk Dashboard (FR-25, MNT-P1): jumlah sewa Belum Lunas
+     * dan total sisa tagihannya. Memakai aturan status bayar yang sama dengan
+     * daftar sewa (DRY), sehingga angkanya selalu konsisten dengan halaman Sewa.
+     */
+    public function getRingkasanTagihan(): array
+    {
+        $jumlah = 0;
+        $sisa   = 0.0;
+        foreach ($this->getDaftarSewa() as $baris) {
+            if ($baris['status_bayar'] === self::BELUM_LUNAS) {
+                $jumlah++;
+                $sisa += $baris['sisa'];
+            }
+        }
+        return ['jumlah_belum_lunas' => $jumlah, 'total_tunggakan' => $sisa];
+    }
+
     /** Satu transaksi lengkap dengan nama, kamar, dan status bayar. */
     public function getDetailSewa(int $idSewa): ?array
     {

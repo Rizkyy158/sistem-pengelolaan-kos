@@ -14,6 +14,9 @@
  */
 class SewaController
 {
+    /** Batas kolom sewa.total DECIMAL(12,2). */
+    private const TOTAL_MAKSIMUM = 9999999999;
+
     private Sewa $sewa;
     private Kamar $kamar;
     private Penghuni $penghuni;
@@ -118,6 +121,13 @@ class SewaController
         }
 
         $total = $this->sewa->hitungTotal($kamar->getHarga(), $data['mulai'], $data['selesai']);
+
+        // Kolom sewa.total DECIMAL(12,2): lewat batas ini database melempar galat.
+        if ($total > self::TOTAL_MAKSIMUM) {
+            throw new AturanBisnisException(
+                'Masa sewa terlalu panjang: total melebihi batas yang dapat dicatat (Rp 9.999.999.999).'
+            );
+        }
 
         $this->sewa->buatSewa($data + ['total' => $total]);
         $this->kamar->ubahStatus($kamar->getIdKamar(), Kamar::STATUS_TERISI); // FR-16

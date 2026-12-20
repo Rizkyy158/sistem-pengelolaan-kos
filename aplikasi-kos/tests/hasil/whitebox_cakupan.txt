@@ -1,21 +1,29 @@
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
+................................................................. 65 / 91 ( 71%)
+..........................                                        91 / 91 (100%)
+
+Time: 00:05.800, Memory: 172.00 MB
+
+OK (91 tests, 352 assertions)
 
 
 Code Coverage Report:      
-  2026-12-15 00:04:51      
+  2026-12-20 16:37:15      
                            
  Summary:                  
-  Classes: 75.00% (12/16)  
-  Methods: 91.78% (134/146)
-  Paths:   70.86% (231/326)
-  Branches:   90.43% (359/397)
-  Lines:   92.19% (614/666)
+  Classes: 68.75% (11/16)  
+  Methods: 90.48% (133/147)
+  Paths:   64.74% (235/363)
+  Branches:   90.38% (376/416)
+  Lines:   92.32% (625/677)
 
 AturanBisnisException
   Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
 AuthController
-  Methods:  75.00% ( 3/ 4)   Paths: 100.00% (  7/  7)   Branches:  84.62% ( 11/ 13)   Lines: 100.00% ( 14/ 14)
+  Methods:  50.00% ( 2/ 4)   Paths:  77.78% (  7/  9)   Branches:  81.25% ( 13/ 16)   Lines: 100.00% ( 14/ 14)
 DashboardController
-  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% (  8/  8)
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% ( 11/ 11)
 Database
   Methods: 100.00% ( 2/ 2)   Paths:  80.00% (  4/  5)   Branches: 100.00% (  8/  8)   Lines: 100.00% ( 22/ 22)
 Kamar
@@ -33,11 +41,11 @@ PembayaranController
 Penghuni
   Methods: 100.00% (16/16)   Paths: 100.00% ( 19/ 19)   Branches: 100.00% ( 25/ 25)   Lines: 100.00% ( 41/ 41)
 PenghuniController
-  Methods: 100.00% ( 8/ 8)   Paths:  38.10% ( 24/ 63)   Branches: 100.00% ( 51/ 51)   Lines: 100.00% ( 80/ 80)
+  Methods:  87.50% ( 7/ 8)   Paths:  26.37% ( 24/ 91)   Branches:  98.15% ( 53/ 54)   Lines: 100.00% ( 80/ 80)
 Sesi
   Methods:  69.23% ( 9/13)   Paths:  68.42% ( 13/ 19)   Branches:  76.00% ( 19/ 25)   Lines:  65.71% ( 23/ 35)
 Sewa
-  Methods: 100.00% (20/20)   Paths:  96.43% ( 27/ 28)   Branches: 100.00% ( 38/ 38)   Lines: 100.00% ( 72/ 72)
+  Methods: 100.00% (21/21)   Paths:  87.50% ( 28/ 32)   Branches: 100.00% ( 44/ 44)   Lines: 100.00% ( 79/ 79)
 SewaController
   Methods:  88.89% ( 8/ 9)   Paths:  81.48% ( 22/ 27)   Branches:  97.44% ( 38/ 39)   Lines:  98.70% ( 76/ 77)
 User

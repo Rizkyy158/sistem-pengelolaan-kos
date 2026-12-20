@@ -1,7 +1,7 @@
 <?php
 /**
  * dashboard.php  (UI-02 Dashboard, hanya Admin)
- * Menampilkan jumlah kamar, kamar tersedia, kamar terisi, dan jumlah penghuni.
+ * Menampilkan jumlah kamar, kamar tersedia, kamar terisi, dan jumlah penghuni, dan tunggakan sewa.
  */
 require __DIR__ . '/src/bootstrap.php';
 Sesi::wajibRole(User::ROLE_ADMIN);
@@ -27,6 +27,16 @@ tampilkanHeader('Dashboard', 'dashboard');
     <div class="stat penghuni">
         <div class="label">Jumlah Penghuni</div>
         <div class="angka"><?= e($ringkasan['jumlah_penghuni']) ?></div>
+    </div>
+    <div class="stat tunggakan">
+        <div class="label">Sewa Belum Lunas</div>
+        <div class="angka"><?= e($ringkasan['sewa_belum_lunas']) ?></div>
+        <div class="catatan"><a href="sewa.php">Lihat daftar sewa</a></div>
+    </div>
+    <div class="stat tunggakan">
+        <div class="label">Total Tunggakan</div>
+        <div class="angka"><?= e(rupiah($ringkasan['total_tunggakan'])) ?></div>
+        <div class="catatan">sisa tagihan semua sewa Belum Lunas</div>
     </div>
 </div>
 

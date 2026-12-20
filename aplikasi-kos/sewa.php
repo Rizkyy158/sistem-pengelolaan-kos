@@ -51,8 +51,8 @@ if ($hasilForm !== null) {
         <input type="hidden" name="aksi" value="simpan">
 
         <div class="form-grid">
-            <?php bidangPilih('Penghuni', 'id_penghuni', $pilihanPenghuni, (string) ($isian['id_penghuni'] ?? ''), $galat, ['placeholder' => '- Pilih penghuni -', 'atribut' => 'required']); ?>
-            <?php bidangPilih('Kamar (hanya yang Tersedia)', 'id_kamar', $pilihanKamar, (string) ($isian['id_kamar'] ?? ''), $galat, ['placeholder' => '- Pilih kamar -', 'atribut' => 'required']); ?>
+            <?php bidangPilih('Penghuni', 'id_penghuni', $pilihanPenghuni, teksInput($isian['id_penghuni'] ?? ''), $galat, ['placeholder' => '- Pilih penghuni -', 'atribut' => 'required']); ?>
+            <?php bidangPilih('Kamar (hanya yang Tersedia)', 'id_kamar', $pilihanKamar, teksInput($isian['id_kamar'] ?? ''), $galat, ['placeholder' => '- Pilih kamar -', 'atribut' => 'required']); ?>
             <div class="bidang penuh"><div class="info-harga" id="info-harga">Pilih kamar untuk melihat harga sewa.</div></div>
             <?php bidangTeks('Tanggal Mulai', 'mulai', $isian, $galat, ['tipe' => 'date', 'atribut' => 'required']); ?>
             <?php bidangTeks('Tanggal Selesai', 'selesai', $isian, $galat, ['tipe' => 'date', 'atribut' => 'required']); ?>

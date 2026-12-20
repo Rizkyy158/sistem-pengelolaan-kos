@@ -104,6 +104,7 @@ a { color: var(--warna-utama); }
 .stat.tersedia { border-left-color: #16a34a; }
 .stat.terisi { border-left-color: #2563eb; }
 .stat.penghuni { border-left-color: #9333ea; }
+.stat.tunggakan { border-left-color: #dc2626; }
 
 /* ---------- Form ---------- */
 

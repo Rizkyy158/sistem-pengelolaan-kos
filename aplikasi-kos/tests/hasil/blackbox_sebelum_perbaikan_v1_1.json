@@ -1,0 +1,1541 @@
+[
+ {
+  "kode": "BB-LG-01",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "username=admin, password benar",
+  "ekspektasi": "Masuk ke Dashboard Admin",
+  "aktual": "URL akhir /dashboard.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-02",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "username=budi.santoso, password benar",
+  "ekspektasi": "Masuk ke Halaman Penghuni",
+  "aktual": "URL akhir /halaman_penghuni.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-03",
+  "teknik": "DT",
+  "fitur": "Login",
+  "input": "Username valid, password salah",
+  "ekspektasi": "Ditolak, tetap di halaman login, pesan galat",
+  "aktual": "Pesan: 'Username atau password salah' tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-04",
+  "teknik": "DT",
+  "fitur": "Login",
+  "input": "Username tidak terdaftar, password valid milik akun lain",
+  "ekspektasi": "Ditolak dengan pesan galat",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-05",
+  "teknik": "DT",
+  "fitur": "Login",
+  "input": "Username tidak terdaftar, password salah",
+  "ekspektasi": "Ditolak dengan pesan galat",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-06",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Username kosong",
+  "ekspektasi": "Ditolak, pesan username wajib diisi",
+  "aktual": "Pesan 'wajib diisi' tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-07",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Password kosong",
+  "ekspektasi": "Ditolak, pesan password wajib diisi",
+  "aktual": "Pesan 'wajib diisi' tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-08",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Username dan password kosong",
+  "ekspektasi": "Ditolak, pesan wajib diisi",
+  "aktual": "Pesan 'wajib diisi' tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-09",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Username berisi SQL injection ' OR '1'='1' --",
+  "ekspektasi": "Ditolak, tidak ada akses",
+  "aktual": "Tidak login",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-10",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Password berisi SQL injection ' OR '1'='1",
+  "ekspektasi": "Ditolak, tidak ada akses",
+  "aktual": "Tidak login",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-11",
+  "teknik": "BVA",
+  "fitur": "Login",
+  "input": "Password benar ditambah spasi di akhir ('admin123 ')",
+  "ekspektasi": "Ditolak (password harus sama persis)",
+  "aktual": "Tidak login",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-12",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Periksa kolom password di database",
+  "ekspektasi": "Berupa hash, bukan teks biasa (NFR-03)",
+  "aktual": "Awal hash: $2y$10$",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-13",
+  "teknik": "UC",
+  "fitur": "Login",
+  "input": "Admin login lalu klik Keluar, lalu buka Dashboard",
+  "ekspektasi": "Diarahkan ke halaman login (FR-04)",
+  "aktual": "Setelah logout, /dashboard.php -> /login.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-14",
+  "teknik": "EP",
+  "fitur": "Login",
+  "input": "Membuka /logout.php lewat tautan biasa (GET) tanpa token",
+  "ekspektasi": "Tidak logout (pencegahan CSRF logout)",
+  "aktual": "Setelah GET /logout.php, /dashboard.php -> /dashboard.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LG-15",
+  "teknik": "UC",
+  "fitur": "Login",
+  "input": "Admin yang sudah login membuka /login.php lagi",
+  "ekspektasi": "Diarahkan ke Dashboard",
+  "aktual": "URL akhir /dashboard.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-01",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Nomor 'E01', data lain valid",
+  "ekspektasi": "Kamar tersimpan (FR-05)",
+  "aktual": "Jumlah kamar 3->4; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-02",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Nomor kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 4->4; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-03",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Nomor 10 karakter (batas atas)",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah kamar 4->5; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-04",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Nomor 11 karakter (di atas batas)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-05",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Nomor sama dengan kamar yang ada ('A01')",
+  "ekspektasi": "Ditolak (nomor unik)",
+  "aktual": "Jumlah kamar 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-06",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Nomor sama dengan huruf kecil ('a01')",
+  "ekspektasi": "Ditolak (A01 dan a01 dianggap sama)",
+  "aktual": "Jumlah kamar 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-07",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Tipe kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-08",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Tipe 30 karakter",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah kamar 5->6; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-09",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Tipe 31 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 6->6; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-10",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Harga 1 (batas bawah valid)",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah kamar 6->7; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-11",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Harga 0",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 7->7; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-12",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Harga -1500",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 7->7; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-13",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Harga berisi huruf 'abc'",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 7->7; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-14",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Harga 999999999 (9 digit, batas atas)",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah kamar 7->8; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-15",
+  "teknik": "BVA",
+  "fitur": "Data Kamar",
+  "input": "Harga 1000000000 (10 digit)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 8->8; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-16",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Harga desimal '1200.50'",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 8->8; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-17",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Harga kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 8->8; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-18",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Status 'Perbaikan' saat tambah",
+  "ekspektasi": "Tersimpan dengan status Perbaikan (FR-08)",
+  "aktual": "Jumlah kamar 8->9; pesan sukses",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-19",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Status di luar daftar ('Rusak') lewat pengiriman langsung",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah kamar 9->9; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-20",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Tipe berisi tag <script>",
+  "ekspektasi": "Tampil sebagai teks biasa (tidak dieksekusi)",
+  "aktual": "Tag ditampilkan sebagai teks",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-21",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Ubah harga kamar B01 menjadi 1300000",
+  "ekspektasi": "Tersimpan (FR-06)",
+  "aktual": "Harga di database = 1300000.00",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-22",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Ubah nomor kamar B01 menjadi 'A01' (sudah dipakai)",
+  "ekspektasi": "Ditolak, nomor tidak berubah",
+  "aktual": "Nomor kamar 3 tetap B01",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-23",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Simpan ulang kamar B01 tanpa mengubah nomor",
+  "ekspektasi": "Diterima (bukan dianggap ganda)",
+  "aktual": "Tersimpan tanpa dianggap ganda",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-24",
+  "teknik": "DT",
+  "fitur": "Data Kamar",
+  "input": "Ubah status kamar A01 (sedang disewa) menjadi Perbaikan",
+  "ekspektasi": "Ditolak, status tetap Terisi (BR-01, BR-07)",
+  "aktual": "Status A01 tetap Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-25",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Ubah status B01: Tersedia -> Perbaikan -> Tersedia",
+  "ekspektasi": "Status berubah sesuai pilihan (FR-08)",
+  "aktual": "Status: Perbaikan lalu Tersedia",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-26",
+  "teknik": "EP",
+  "fitur": "Data Kamar",
+  "input": "Ubah kamar dengan id yang tidak ada (9999)",
+  "ekspektasi": "Ditolak, tidak ada data baru",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-KM-27",
+  "teknik": "UC",
+  "fitur": "Data Kamar",
+  "input": "Buka halaman Data Kamar",
+  "ekspektasi": "Daftar kamar dan statusnya tampil (FR-07)",
+  "aktual": "A01, A02, B01 tampil dengan statusnya",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-01",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Semua isian valid",
+  "ekspektasi": "Tersimpan (FR-09)",
+  "aktual": "Jumlah penghuni 3->4",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-02",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Nama kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 4->4; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-03",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nama 100 karakter",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 4->5",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-04",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nama 101 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-05",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "NIK 15 digit",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 5->5; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-06",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "NIK 16 digit",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 5->6",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-07",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "NIK 17 digit",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 6->6; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-08",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "NIK berisi huruf (16 karakter)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 6->6; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-09",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "NIK sama dengan penghuni lain (3174012501040001)",
+  "ekspektasi": "Ditolak (NIK unik)",
+  "aktual": "Jumlah penghuni 6->6; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-10",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "NIK diawali angka 0 ('0123456789012345')",
+  "ekspektasi": "Tersimpan, angka 0 di depan tidak hilang",
+  "aktual": "Jumlah penghuni 6->7",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-11",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP 8 digit",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 7->7; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-12",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP 9 digit",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 7->8",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-13",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP 15 digit",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 8->9",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-14",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP 16 digit",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 9->9; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-15",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP berawalan '+62'",
+  "ekspektasi": "Ditolak (hanya angka)",
+  "aktual": "Jumlah penghuni 9->9; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-16",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Nomor HP berisi huruf",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 9->9; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-17",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Alamat kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 9->9; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-18",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Alamat 255 karakter",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 9->10",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-19",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Alamat 256 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 10->10; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-20",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Username 3 karakter + password valid",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 10->10; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-21",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Username 4 karakter + password valid",
+  "ekspektasi": "Tersimpan beserta akun",
+  "aktual": "Jumlah penghuni 10->11",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-22",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Username 30 karakter",
+  "ekspektasi": "Tersimpan beserta akun",
+  "aktual": "Jumlah penghuni 11->12",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-23",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Username 31 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 12->12; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-24",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Username berisi spasi ('ab cd')",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 12->12; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-25",
+  "teknik": "DT",
+  "fitur": "Data Penghuni",
+  "input": "Username diisi, password kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 12->12; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-26",
+  "teknik": "DT",
+  "fitur": "Data Penghuni",
+  "input": "Password diisi, username kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 12->12; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-27",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Password 5 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Jumlah penghuni 12->12; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-28",
+  "teknik": "BVA",
+  "fitur": "Data Penghuni",
+  "input": "Password 6 karakter",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Jumlah penghuni 12->13",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-29",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Username sama dengan akun lain ('admin')",
+  "ekspektasi": "Ditolak (username unik)",
+  "aktual": "Jumlah penghuni 13->13; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-30",
+  "teknik": "UC",
+  "fitur": "Data Penghuni",
+  "input": "Login memakai akun yang baru dibuat Admin (BB-PH-28)",
+  "ekspektasi": "Masuk ke Halaman Penghuni",
+  "aktual": "URL akhir /halaman_penghuni.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-31",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Ubah nama dan alamat penghuni Rizky",
+  "ekspektasi": "Tersimpan (FR-10)",
+  "aktual": "Database: Rizky R.\tJl. Baru 9",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-32",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Ubah NIK Rizky menjadi NIK milik Budi",
+  "ekspektasi": "Ditolak, NIK tidak berubah",
+  "aktual": "NIK Rizky tetap 3201031207020003",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-33",
+  "teknik": "UC",
+  "fitur": "Data Penghuni",
+  "input": "Admin mengisi password baru pada penghuni yang sudah punya akun",
+  "ekspektasi": "Password lama tidak berlaku, yang baru berlaku",
+  "aktual": "Password lama: ditolak; baru: bisa",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-34",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Cari nama lengkap 'Siti Rahma'",
+  "ekspektasi": "Hanya Siti",
+  "aktual": "Hasil: Siti Rahma",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-35",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Cari sebagian nama 'bud'",
+  "ekspektasi": "Budi muncul",
+  "aktual": "Hasil: Budi Santoso",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-36",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Cari dengan huruf besar 'BUDI'",
+  "ekspektasi": "Budi muncul (tidak peka huruf besar)",
+  "aktual": "Hasil: Budi Santoso",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-37",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Cari sebagian nomor HP '0856'",
+  "ekspektasi": "Siti muncul",
+  "aktual": "Hasil: Siti Rahma",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-38",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Cari kata yang tidak ada 'zzzz'",
+  "ekspektasi": "Pesan 'Data tidak ditemukan'",
+  "aktual": "Hasil: -; pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-39",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Kata kunci kosong",
+  "ekspektasi": "Semua penghuni tampil",
+  "aktual": "Hasil: Budi Santoso, Siti Rahma, Rizky",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-40",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Kata kunci SQL injection \"' OR '1'='1\"",
+  "ekspektasi": "Tidak ada data bocor",
+  "aktual": "Hasil: -; pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-41",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Kata kunci '%' (karakter khusus)",
+  "ekspektasi": "Dicari apa adanya: tidak ada penghuni bernama '%'",
+  "aktual": "Hasil: -; pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-42",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Kata kunci '_' (karakter khusus)",
+  "ekspektasi": "Dicari apa adanya: tidak ada penghuni bernama '_'",
+  "aktual": "Hasil: -; pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PH-43",
+  "teknik": "EP",
+  "fitur": "Data Penghuni",
+  "input": "Nama berisi tag <img onerror=...>",
+  "ekspektasi": "Tampil sebagai teks biasa",
+  "aktual": "Tag ditampilkan sebagai teks",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-01",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Selesai = mulai (2027-01-01)",
+  "ekspektasi": "Ditolak (selesai harus setelah mulai)",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-02",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Selesai 1 hari sebelum mulai",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-03",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Selesai 1 hari setelah mulai",
+  "ekspektasi": "Diterima, total = 1 bulan = 1.200.000",
+  "aktual": "Sewa 2->3; total=1200000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-04",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Tepat 1 bulan (1 Jan - 1 Feb)",
+  "ekspektasi": "Total = 1 bulan = 1.200.000",
+  "aktual": "Sewa 2->3; total=1200000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-05",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "1 bulan lebih 1 hari (1 Jan - 2 Feb)",
+  "ekspektasi": "Total = 2 bulan = 2.400.000",
+  "aktual": "Sewa 2->3; total=2400000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-06",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Tepat 3 bulan (1 Jan - 1 Apr)",
+  "ekspektasi": "Total = 3.600.000",
+  "aktual": "Sewa 2->3; total=3600000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-07",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Tepat 12 bulan",
+  "ekspektasi": "Total = 14.400.000",
+  "aktual": "Sewa 2->3; total=14400000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-08",
+  "teknik": "EP",
+  "fitur": "Transaksi Sewa",
+  "input": "Tanggal mulai kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-09",
+  "teknik": "EP",
+  "fitur": "Transaksi Sewa",
+  "input": "Tanggal selesai kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-10",
+  "teknik": "EP",
+  "fitur": "Transaksi Sewa",
+  "input": "Tanggal tidak ada di kalender (2027-02-30)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-11",
+  "teknik": "EP",
+  "fitur": "Transaksi Sewa",
+  "input": "Format tanggal salah (31-12-2027)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-12",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Masa sewa sangat panjang (2027-01-01 s.d. 9999-12-31)",
+  "ekspektasi": "Ditolak dengan pesan galat, bukan halaman error",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-13",
+  "teknik": "BVA",
+  "fitur": "Transaksi Sewa",
+  "input": "Masa sewa 100 tahun (2027-01-01 s.d. 2127-01-01)",
+  "ekspektasi": "Diterima, total 1.200 bulan = 1.440.000.000 (SRS tidak membatasi lama sewa; masih muat di kolom total)",
+  "aktual": "Sewa 2->3; total=1440000000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-14",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R1: penghuni valid, kamar Tersedia, tanggal valid",
+  "ekspektasi": "Disimpan; kamar menjadi Terisi (FR-16)",
+  "aktual": "Sewa 2->3; total=3600000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-15",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R2: penghuni valid, kamar Terisi (A01), tanggal valid",
+  "ekspektasi": "Ditolak (BR-02)",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-16",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R3: penghuni valid, kamar Perbaikan, tanggal valid",
+  "ekspektasi": "Ditolak (BR-02)",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-17",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R4: penghuni tidak ada (id 999), kamar Tersedia",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-18",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R5: kamar tidak ada (id 999)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-19",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R6: penghuni belum dipilih",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-20",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R7: kamar belum dipilih",
+  "ekspektasi": "Ditolak",
+  "aktual": "Sewa 2->2; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-21",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "R8: penghuni sudah punya sewa aktif, kamar lain Tersedia",
+  "ekspektasi": "Diterima (SRS tidak melarang satu penghuni menyewa lebih dari satu kamar)",
+  "aktual": "Sewa 2->3; total=3600000; status kamar=Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-22",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "Dua transaksi berurutan untuk kamar B01",
+  "ekspektasi": "Yang kedua ditolak; hanya satu sewa aktif per kamar (BR-01)",
+  "aktual": "Sewa aktif kamar B01 = 1",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-23",
+  "teknik": "DT",
+  "fitur": "Transaksi Sewa",
+  "input": "Buka form transaksi (A01, A02 Terisi; B01 Tersedia)",
+  "ekspektasi": "Pilihan kamar hanya B01 (BR-02)",
+  "aktual": "Pilihan kamar: ['B01 - AC']",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-24",
+  "teknik": "EP",
+  "fitur": "Check-out",
+  "input": "Check-out sewa aktif milik Budi (A01)",
+  "ekspektasi": "Sewa Selesai dan kamar A01 Tersedia (FR-17, FR-18, BR-07)",
+  "aktual": "Sewa 1 = Selesai; kamar A01 = Tersedia",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-25",
+  "teknik": "EP",
+  "fitur": "Check-out",
+  "input": "Check-out sewa Siti yang masih Belum Lunas",
+  "ekspektasi": "Diperbolehkan (SRS tidak melarang)",
+  "aktual": "Sewa 2 (Belum Lunas) = Selesai",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-26",
+  "teknik": "EP",
+  "fitur": "Check-out",
+  "input": "Check-out ulang pada sewa yang sudah Selesai",
+  "ekspektasi": "Ditolak dengan pesan",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-27",
+  "teknik": "EP",
+  "fitur": "Check-out",
+  "input": "Check-out id sewa yang tidak ada (9999)",
+  "ekspektasi": "Ditolak dengan pesan",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-28",
+  "teknik": "EP",
+  "fitur": "Check-out",
+  "input": "Check-out dengan id berisi huruf 'abc'",
+  "ekspektasi": "Ditolak, tidak terjadi galat server",
+  "aktual": "HTTP 200; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-SW-29",
+  "teknik": "UC",
+  "fitur": "Check-out",
+  "input": "Check-out A01 lalu A01 disewa penghuni lain",
+  "ekspektasi": "Diterima; riwayat sewa lama tetap ada (BR-07)",
+  "aktual": "Kamar A01 setelah disewa ulang = Terisi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-01",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Nominal 1 (batas bawah valid)",
+  "ekspektasi": "Tersimpan (FR-19)",
+  "aktual": "Pembayaran 3->4",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-02",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Nominal 0",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-03",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Nominal -50000",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-04",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Nominal berisi huruf",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-05",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Nominal kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-06",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Nominal 999999999 (9 digit)",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Pembayaran 3->4",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-07",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Nominal 1000000000 (10 digit)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-08",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Nominal desimal '100000.5'",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-09",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Tanggal kosong",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-10",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Tanggal tidak valid (2026-13-45)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-11",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Keterangan kosong (opsional)",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Pembayaran 3->4",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-12",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Keterangan 100 karakter",
+  "ekspektasi": "Tersimpan",
+  "aktual": "Pembayaran 3->4",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-13",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Keterangan 101 karakter",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-14",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Transaksi sewa tidak ada (id 9999)",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-15",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Transaksi sewa belum dipilih",
+  "ekspektasi": "Ditolak",
+  "aktual": "Pembayaran 3->3; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-16",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Tambah 799.999 (total bayar = total - 1)",
+  "ekspektasi": "Status tetap Belum Lunas (BR-05)",
+  "aktual": "Pembayaran 3->4; status = Belum Lunas",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-17",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Tambah 800.000 (total bayar = total)",
+  "ekspektasi": "Status Lunas (BR-05)",
+  "aktual": "Pembayaran 3->4; status = Lunas",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-18",
+  "teknik": "BVA",
+  "fitur": "Pembayaran",
+  "input": "Tambah 800.001 (total bayar = total + 1)",
+  "ekspektasi": "Status Lunas (SRS: jumlah sama atau lebih besar)",
+  "aktual": "Pembayaran 3->4; status = Lunas",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-19",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Pembayaran untuk sewa Budi yang sudah Lunas",
+  "ekspektasi": "Tersimpan, status tetap Lunas",
+  "aktual": "Pembayaran 3->4; status = Lunas",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-20",
+  "teknik": "UC",
+  "fitur": "Pembayaran",
+  "input": "Dua kali cicilan 300.000 + 500.000 pada sewa Siti (sisa 800.000)",
+  "ekspektasi": "Total bayar 1.600.000 dan status Lunas (cicilan terakumulasi)",
+  "aktual": "Total dibayar sewa 2 = 1600000",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-21",
+  "teknik": "EP",
+  "fitur": "Pembayaran",
+  "input": "Pelunasan dicatat setelah penghuni check-out",
+  "ekspektasi": "Tersimpan (SRS tidak melarang)",
+  "aktual": "Pembayaran sewa 2 = 2",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-PB-22",
+  "teknik": "UC",
+  "fitur": "Pembayaran",
+  "input": "Buka pembayaran sewa Budi (?sewa=1)",
+  "ekspektasi": "Ringkasan dan riwayat pembayaran tampil, status Lunas",
+  "aktual": "Riwayat Cicilan 1 dan Cicilan 2 tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-01",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Laporan Penghuni",
+  "ekspektasi": "2 penghuni dengan sewa aktif (FR-24)",
+  "aktual": "2 baris: Budi, Siti",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-02",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Laporan Pembayaran 1 Sep - 31 Des 2026",
+  "ekspektasi": "3 pembayaran, rekap Rp 3.200.000 (FR-22, FR-23)",
+  "aktual": "3 baris; rekap Rp 3.200.000",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-03",
+  "teknik": "BVA",
+  "fitur": "Laporan",
+  "input": "Periode 1 Okt s.d. 1 Okt (satu hari, tepat tanggal bayar)",
+  "ekspektasi": "Tanggal batas ikut dihitung: 1 pembayaran Rp 1.200.000",
+  "aktual": "1 baris; Rp 1.200.000",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-04",
+  "teknik": "BVA",
+  "fitur": "Laporan",
+  "input": "Periode 2 Sep s.d. 30 Sep (1 hari setelah dan sebelum tanggal bayar)",
+  "ekspektasi": "Tidak ada pembayaran, pesan 'Data tidak ditemukan'",
+  "aktual": "Pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-05",
+  "teknik": "BVA",
+  "fitur": "Laporan",
+  "input": "Periode 1 Sep s.d. 1 Sep",
+  "ekspektasi": "1 pembayaran (batas awal ikut dihitung)",
+  "aktual": "1 baris",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-06",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Periode tanpa data (2020)",
+  "ekspektasi": "Pesan 'Data tidak ditemukan'",
+  "aktual": "Pesan 'Data tidak ditemukan'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-07",
+  "teknik": "BVA",
+  "fitur": "Laporan",
+  "input": "Tanggal awal setelah tanggal akhir",
+  "ekspektasi": "Ditolak dengan pesan",
+  "aktual": "Pesan galat periode",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-08",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Tanggal awal kosong",
+  "ekspektasi": "Ditolak dengan pesan",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-09",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Tanggal tidak valid (2026-02-30)",
+  "ekspektasi": "Ditolak dengan pesan",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-10",
+  "teknik": "EP",
+  "fitur": "Laporan",
+  "input": "Jenis laporan tidak dikenal ('abc')",
+  "ekspektasi": "Ditolak dengan pesan 'Jenis laporan tidak valid'",
+  "aktual": "Pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-11",
+  "teknik": "EP",
+  "fitur": "Dashboard",
+  "input": "Buka Dashboard pada data awal",
+  "ekspektasi": "3 kamar, 1 tersedia, 2 terisi, 3 penghuni (UI-02)",
+  "aktual": "Jumlah Kamar 3, Tersedia 1, Terisi 2, Penghuni 3",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-LP-12",
+  "teknik": "UC",
+  "fitur": "Dashboard",
+  "input": "Sewa kamar B01 lalu check-out; Dashboard dilihat tiap langkah",
+  "ekspektasi": "Angka tersedia/terisi mengikuti transaksi",
+  "aktual": "Setelah sewa: 0/3; setelah check-out: 1/2",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-01",
+  "teknik": "DT",
+  "fitur": "Hak Akses",
+  "input": "Tanpa login membuka 7 halaman aplikasi",
+  "ekspektasi": "Semua diarahkan ke halaman login",
+  "aktual": "Semua 7 halaman diarahkan ke login",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-02",
+  "teknik": "DT",
+  "fitur": "Hak Akses",
+  "input": "Penghuni membuka 6 halaman Admin",
+  "ekspektasi": "Semua ditolak 403 (NFR-05)",
+  "aktual": "Semua 6 halaman Admin mengembalikan 403",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-03",
+  "teknik": "DT",
+  "fitur": "Hak Akses",
+  "input": "Admin membuka halaman khusus Penghuni",
+  "ekspektasi": "Ditolak 403",
+  "aktual": "HTTP 403",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-04",
+  "teknik": "EP",
+  "fitur": "Hak Akses",
+  "input": "Penghuni mengirim form tambah kamar langsung (dengan token valid)",
+  "ekspektasi": "Ditolak 403, tidak ada data tersimpan",
+  "aktual": "HTTP 403; kamar HACK2 di database = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-05",
+  "teknik": "EP",
+  "fitur": "Keamanan",
+  "input": "Admin mengirim form tanpa token CSRF",
+  "ekspektasi": "Ditolak 400, tidak ada data tersimpan",
+  "aktual": "HTTP 400; jumlah kamar 3->3",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-06",
+  "teknik": "EP",
+  "fitur": "Keamanan",
+  "input": "Admin mengirim form dengan token CSRF palsu",
+  "ekspektasi": "Ditolak 400",
+  "aktual": "HTTP 400",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-07",
+  "teknik": "EP",
+  "fitur": "Keamanan",
+  "input": "Penghuni Budi menambah ?id_penghuni=2&id_user=2 pada URL",
+  "ekspektasi": "Tetap hanya data Budi (NFR-04, BR-06)",
+  "aktual": "Hanya data Budi (A01)",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-08",
+  "teknik": "EP",
+  "fitur": "Keamanan",
+  "input": "Aplikasi dijalankan dengan password database salah",
+  "ekspektasi": "Halaman 'Terjadi kesalahan' tanpa membocorkan detail teknis",
+  "aktual": "HTTP 500; detail teknis tidak ditampilkan",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-HA-09",
+  "teknik": "EP",
+  "fitur": "Keamanan",
+  "input": "Memakai kembali cookie session setelah logout",
+  "ekspektasi": "Tidak berlaku, diarahkan ke login",
+  "aktual": "Memakai cookie lama -> /login.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-UC-01",
+  "teknik": "UC",
+  "fitur": "Alur Admin",
+  "input": "Penghuni baru -> kamar baru -> sewa -> cicilan -> lunas -> check-out -> laporan -> logout (10 langkah)",
+  "ekspektasi": "Seluruh alur berhasil dan data konsisten di tiap langkah",
+  "aktual": "Semua 10 langkah berhasil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-UC-02",
+  "teknik": "UC",
+  "fitur": "Alur Penghuni",
+  "input": "Siti login -> lihat sewa -> lihat status pembayaran -> logout",
+  "ekspektasi": "Hanya data miliknya tampil (FR-21)",
+  "aktual": "Siti melihat A02, Belum Lunas, sisa 800.000, riwayat 'Bulan 1', tanpa data Budi",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-UC-03",
+  "teknik": "UC",
+  "fitur": "Alur Penghuni",
+  "input": "Penghuni login yang belum punya transaksi sewa",
+  "ekspektasi": "Pesan belum ada data sewa dan pembayaran (Activity AD-09, AD-10)",
+  "aktual": "Pesan 'Belum ada data sewa' dan 'Belum ada data pembayaran'",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-UC-04",
+  "teknik": "UC",
+  "fitur": "Alur Penghuni",
+  "input": "Akun Penghuni login tetapi belum terhubung ke data penghuni",
+  "ekspektasi": "Pesan 'belum terhubung', tanpa galat",
+  "aktual": "Pesan akun belum terhubung",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-01",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Nomor kamar dikirim sebagai array (nomor[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (nomor kamar 'Array')",
+  "aktual": "Jumlah baris 3->4; baris berisi 'Array' = 1",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-02",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Tipe kamar dikirim sebagai array (tipe[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (tipe 'Array')",
+  "aktual": "Jumlah baris 4->5; baris berisi 'Array' = 1",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-03",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Nama penghuni dikirim sebagai array (nama[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (nama 'Array')",
+  "aktual": "Jumlah baris 3->4; baris berisi 'Array' = 1",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-04",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Alamat penghuni dikirim sebagai array (alamat[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (alamat 'Array')",
+  "aktual": "Jumlah baris 4->5; baris berisi 'Array' = 1",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-05",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Keterangan pembayaran dikirim sebagai array (keterangan[]=x)",
+  "ekspektasi": "Tidak ada data berisi teks 'Array' (ditolak atau dikosongkan)",
+  "aktual": "Pembayaran 3->4; keterangan 'Array' = 1",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-06",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Penghuni pada transaksi sewa dikirim sebagai array (id_penghuni[]=1)",
+  "ekspektasi": "Ditolak dengan pesan galat, tidak ada sewa baru",
+  "aktual": "Sewa 2->2",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-07",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Pencarian penghuni dengan q[]=x pada URL",
+  "ekspektasi": "Halaman tampil normal; kolom pencarian tidak berisi 'Array'",
+  "aktual": "HTTP 200; tampil teks 'Array' = ya",
+  "hasil": "FAIL"
+ },
+ {
+  "kode": "BB-MN-08",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Laporan pembayaran dengan awal[]=x pada URL",
+  "ekspektasi": "Ditolak dengan pesan galat periode",
+  "aktual": "HTTP 200; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-09",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Login dengan username dikirim sebagai array",
+  "ekspektasi": "Ditolak, tetap di halaman login",
+  "aktual": "URL akhir /login.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-10",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Regresi: penghuni dengan isian normal",
+  "ekspektasi": "Tetap tersimpan setelah perbaikan",
+  "aktual": "Data normal tetap tersimpan",
+  "hasil": "PASS"
+ }
+]

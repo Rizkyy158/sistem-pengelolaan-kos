@@ -14,7 +14,18 @@
 /** Mengamankan teks sebelum dicetak ke HTML (pencegah XSS). */
 function e($teks): string
 {
-    return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
+    // Nilai non-skalar (mis. array dari "q[]=x") dianggap kosong, bukan teks "Array".
+    return htmlspecialchars(is_scalar($teks) ? (string) $teks : '', ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Mengubah nilai input apa pun menjadi string yang aman.
+ * Array/objek (mis. dari "nama[]=x") menjadi string kosong sehingga
+ * ditolak oleh validasi "wajib", tidak tersimpan sebagai teks "Array". (MNT-C3)
+ */
+function teksInput($nilai): string
+{
+    return is_scalar($nilai) ? trim((string) $nilai) : '';
 }
 
 /** 1200000 -> "Rp 1.200.000" */
@@ -104,7 +115,7 @@ function bersihkanInput(array $input, array $daftarField): array
 {
     $bersih = [];
     foreach ($daftarField as $field) {
-        $bersih[$field] = trim((string) ($input[$field] ?? ''));
+        $bersih[$field] = teksInput($input[$field] ?? '');
     }
     return $bersih;
 }

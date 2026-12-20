@@ -44,7 +44,9 @@ class SesiDashboardTest extends DasarUji
     public function testDashboard(): void
     {
         $r = (new DashboardController())->getRingkasan();
-        $this->assertSame([3, 1, 2, 0, 3], array_map('intval', array_values($r)));
+        $this->assertSame([3, 1, 2, 0, 3], [$r['total_kamar'], $r['kamar_tersedia'], $r['kamar_terisi'], $r['kamar_perbaikan'], $r['jumlah_penghuni']]);
+        $this->assertSame(1, $r['sewa_belum_lunas']);
+        $this->assertSame(800000.0, $r['total_tunggakan']);
     }
 
     public function testGetterModel(): void

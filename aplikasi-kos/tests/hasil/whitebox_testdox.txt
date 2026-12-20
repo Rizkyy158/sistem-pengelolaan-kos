@@ -1,99 +1,160 @@
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
 Auth User
- [x] User login kombinasi kondisi
- [x] User lainnya
- [x] Validasi login
- [x] Validasi login berhasil dan tujuan
- [x] Fungsi umum
+ ✔ User login kombinasi kondisi
+ ✔ User lainnya
+ ✔ Validasi login
+ ✔ Validasi login berhasil dan tujuan
+ ✔ Fungsi umum
 
 Kamar Controller
- [x] Tambah berhasil
- [x] Validasi gagal tidak menyimpan
- [x] Validasi nomor ganda tambah dan ubah
- [x] Ubah id tidak ada
- [x] Ubah tanpa perubahan status
- [x] Ubah status kamar tersedia
- [x] Ubah status kamar yang disewa ditolak
- [x] Ubah kamar disewa tanpa mengubah status boleh
- [x] Model kamar
- [x] Get data form
+ ✔ Tambah berhasil
+ ✔ Validasi gagal tidak menyimpan
+ ✔ Validasi nomor ganda tambah dan ubah
+ ✔ Ubah id tidak ada
+ ✔ Ubah tanpa perubahan status
+ ✔ Ubah status kamar tersedia
+ ✔ Ubah status kamar yang disewa ditolak
+ ✔ Ubah kamar disewa tanpa mengubah status boleh
+ ✔ Model kamar
+ ✔ Get data form
 
 Pembayaran Laporan
- [x] Bayar berhasil belum lunas
- [x] Bayar menjadi lunas
- [x] Validasi setiap cabang
- [x] Riwayat dan status penghuni
- [x] Model pembayaran
- [x] Laporan penghuni
- [x] Laporan pembayaran
- [x] Laporan pembayaran tanggal tidak valid
- [x] Laporan jenis tidak valid
+ ✔ Bayar berhasil belum lunas
+ ✔ Bayar menjadi lunas
+ ✔ Validasi setiap cabang
+ ✔ Riwayat dan status penghuni
+ ✔ Model pembayaran
+ ✔ Laporan penghuni
+ ✔ Laporan pembayaran
+ ✔ Laporan pembayaran tanggal tidak valid
+ ✔ Laporan jenis tidak valid
 
 Penghuni Controller
- [x] Tambah tanpa akun
- [x] Tambah dengan akun
- [x] Validasi akun semua cabang
- [x] Validasi data pokok
- [x] Ubah id tidak ada
- [x] Ubah penghuni tanpa akun dan dengan akun
- [x] Ubah penghuni berakun tanpa dan dengan password baru
- [x] Nik ganda mencegah pembuatan akun
- [x] Pencarian
- [x] Pencarian karakter khusus yang ada di data
- [x] Get data form
- [x] Model penghuni
+ ✔ Tambah tanpa akun
+ ✔ Tambah dengan akun
+ ✔ Validasi akun semua cabang
+ ✔ Validasi data pokok
+ ✔ Ubah id tidak ada
+ ✔ Ubah penghuni tanpa akun dan dengan akun
+ ✔ Ubah penghuni berakun tanpa dan dengan password baru
+ ✔ Nik ganda mencegah pembuatan akun
+ ✔ Pencarian
+ ✔ Pencarian karakter khusus yang ada di data
+ ✔ Get data form
+ ✔ Model penghuni
+
+Perawatan
+ ✔ Teks input skalar dan non skalar
+ ✔ Escape non skalar
+ ✔ Bersihkan input array
+ ✔ Validator array dianggap kosong
+ ✔ Kamar array ditolak tidak tersimpan
+ ✔ Tunggakan dashboard
+ ✔ Tunggakan berubah setelah pelunasan
+ ✔ Tunggakan sebagian
 
 Sesi Dashboard
- [x] Sesi token flash dan peran
- [x] Verifikasi csrf token benar
- [x] Dashboard
- [x] Getter model
+ ✔ Sesi token flash dan peran
+ ✔ Verifikasi csrf token benar
+ ✔ Dashboard
+ ✔ Getter model
 
 Sewa Controller
- [x] Validasi semua valid
- [x] Validasi penghuni kosong dan tidak ada
- [x] Validasi kamar dan tanggal
- [x] Validasi urutan tanggal
- [x] Simpan sewa berhasil
- [x] Simpan sewa ditolak validasi
- [x] Simpan sewa kamar tidak ada
- [x] Simpan sewa kamar tidak tersedia with data set "Terisi"
- [x] Simpan sewa kamar tidak tersedia with data set "Perbaikan"
- [x] Simpan sewa total melebihi batas
- [x] Simpan sewa total tepat di batas masih diterima
- [x] Simpan sewa pelanggaran unique br 01
- [x] Checkout berhasil
- [x] Checkout tidak ada
- [x] Checkout sudah selesai
- [x] Get data sewa milik sendiri
- [x] Get data sewa tanpa penghuni
- [x] Get data form dan daftar
+ ✔ Validasi semua valid
+ ✔ Validasi penghuni kosong dan tidak ada
+ ✔ Validasi kamar dan tanggal
+ ✔ Validasi urutan tanggal
+ ✔ Simpan sewa berhasil
+ ✔ Simpan sewa ditolak validasi
+ ✔ Simpan sewa kamar tidak ada
+ ✔ Simpan sewa kamar tidak tersedia with data set "Terisi"
+ ✔ Simpan sewa kamar tidak tersedia with data set "Perbaikan"
+ ✔ Simpan sewa total melebihi batas
+ ✔ Simpan sewa total tepat di batas masih diterima
+ ✔ Simpan sewa pelanggaran unique br 01
+ ✔ Checkout berhasil
+ ✔ Checkout tidak ada
+ ✔ Checkout sudah selesai
+ ✔ Get data sewa milik sendiri
+ ✔ Get data sewa tanpa penghuni
+ ✔ Get data form dan daftar
 
 Sewa Model
- [x] Hitung total with data set "cabang d>0 false: tepat 3 bulan"
- [x] Hitung total with data set "cabang d>0 true: 1 bulan + 1 hari"
- [x] Hitung total with data set "max(1,..): selisih 0 bulan -> 1"
- [x] Hitung total with data set "kurang dari sebulan (hari saja)"
- [x] Hitung total with data set "lebih dari setahun (y*12)"
- [x] Hitung total with data set "tanggal tidak ada di bulan tujuan"
- [x] Tentukan status bayar with data set "bayar < total (kondisi false)"
- [x] Tentukan status bayar with data set "bayar = total (batas, true)"
- [x] Tentukan status bayar with data set "bayar > total (true)"
- [x] Tentukan status bayar with data set "belum bayar sama sekali"
- [x] Get status bayar dari database
- [x] Get status bayar tanpa pembayaran memakai coalesce
- [x] Kamar punya sewa aktif
- [x] Check out
- [x] Cari by id dan detail
- [x] Buat sewa memakai total dari data
+ ✔ Hitung total with data set "cabang d>0 false: tepat 3 bulan"
+ ✔ Hitung total with data set "cabang d>0 true: 1 bulan + 1 hari"
+ ✔ Hitung total with data set "max(1,..): selisih 0 bulan -> 1"
+ ✔ Hitung total with data set "kurang dari sebulan (hari saja)"
+ ✔ Hitung total with data set "lebih dari setahun (y*12)"
+ ✔ Hitung total with data set "tanggal tidak ada di bulan tujuan"
+ ✔ Tentukan status bayar with data set "bayar < total (kondisi false)"
+ ✔ Tentukan status bayar with data set "bayar = total (batas, true)"
+ ✔ Tentukan status bayar with data set "bayar > total (true)"
+ ✔ Tentukan status bayar with data set "belum bayar sama sekali"
+ ✔ Get status bayar dari database
+ ✔ Get status bayar tanpa pembayaran memakai coalesce
+ ✔ Kamar punya sewa aktif
+ ✔ Check out
+ ✔ Cari by id dan detail
+ ✔ Buat sewa memakai total dari data
 
 Validator
- [x] Wajib kosong dan terisi
- [x] Satu field hanya satu pesan
- [x] Panjang min dan maks
- [x] Digit
- [x] Angka positif
- [x] Pilihan
- [x] Tanggal
- [x] Username
- [x] Tolak jika
+ ✔ Wajib kosong dan terisi
+ ✔ Satu field hanya satu pesan
+ ✔ Panjang min dan maks
+ ✔ Digit
+ ✔ Angka positif
+ ✔ Pilihan
+ ✔ Tanggal
+ ✔ Username
+ ✔ Tolak jika
 
+Time: 00:05.577, Memory: 178.00 MB
+
+OK (91 tests, 352 assertions)
+
+
+Code Coverage Report:      
+  2026-12-20 16:37:07      
+                           
+ Summary:                  
+  Classes: 68.75% (11/16)  
+  Methods: 90.48% (133/147)
+  Paths:   64.74% (235/363)
+  Branches:   90.38% (376/416)
+  Lines:   92.32% (625/677)
+
+AturanBisnisException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+AuthController
+  Methods:  50.00% ( 2/ 4)   Paths:  77.78% (  7/  9)   Branches:  81.25% ( 13/ 16)   Lines: 100.00% ( 14/ 14)
+DashboardController
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% ( 11/ 11)
+Database
+  Methods: 100.00% ( 2/ 2)   Paths:  80.00% (  4/  5)   Branches: 100.00% (  8/  8)   Lines: 100.00% ( 22/ 22)
+Kamar
+  Methods: 100.00% (14/14)   Paths: 100.00% ( 17/ 17)   Branches: 100.00% ( 20/ 20)   Lines: 100.00% ( 40/ 40)
+KamarController
+  Methods: 100.00% ( 7/ 7)   Paths:  93.33% ( 14/ 15)   Branches: 100.00% ( 22/ 22)   Lines: 100.00% ( 50/ 50)
+LaporanController
+  Methods: 100.00% ( 4/ 4)   Paths:  50.00% (  8/ 16)   Branches: 100.00% ( 16/ 16)   Lines: 100.00% ( 26/ 26)
+ModelDasar
+  Methods: 100.00% ( 6/ 6)   Paths: 100.00% (  7/  7)   Branches: 100.00% (  9/  9)   Lines: 100.00% ( 15/ 15)
+Pembayaran
+  Methods:  45.45% ( 5/11)   Paths:  50.00% (  6/ 12)   Branches:  57.14% (  8/ 14)   Lines:  81.48% ( 22/ 27)
+PembayaranController
+  Methods: 100.00% ( 6/ 6)   Paths:  81.82% (  9/ 11)   Branches: 100.00% ( 14/ 14)   Lines: 100.00% ( 40/ 40)
+Penghuni
+  Methods: 100.00% (16/16)   Paths: 100.00% ( 19/ 19)   Branches: 100.00% ( 25/ 25)   Lines: 100.00% ( 41/ 41)
+PenghuniController
+  Methods:  87.50% ( 7/ 8)   Paths:  26.37% ( 24/ 91)   Branches:  98.15% ( 53/ 54)   Lines: 100.00% ( 80/ 80)
+Sesi
+  Methods:  69.23% ( 9/13)   Paths:  68.42% ( 13/ 19)   Branches:  76.00% ( 19/ 25)   Lines:  65.71% ( 23/ 35)
+Sewa
+  Methods: 100.00% (21/21)   Paths:  87.50% ( 28/ 32)   Branches: 100.00% ( 44/ 44)   Lines: 100.00% ( 79/ 79)
+SewaController
+  Methods:  88.89% ( 8/ 9)   Paths:  81.48% ( 22/ 27)   Branches:  97.44% ( 38/ 39)   Lines:  98.70% ( 76/ 77)
+User
+  Methods: 100.00% (11/11)   Paths:  93.33% ( 14/ 15)   Branches: 100.00% ( 18/ 18)   Lines: 100.00% ( 33/ 33)
+Validator
+  Methods: 100.00% (14/14)   Paths:  85.37% ( 35/ 41)   Branches: 100.00% ( 54/ 54)   Lines: 100.00% ( 40/ 40)

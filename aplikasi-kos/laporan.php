@@ -9,10 +9,10 @@ Sesi::wajibRole(User::ROLE_ADMIN);
 
 $kontrol = new LaporanController();
 
-$jenis   = (string) ($_GET['jenis'] ?? '');
+$jenis   = teksInput($_GET['jenis'] ?? '');
 $periode = [
-    'awal'  => (string) ($_GET['awal'] ?? date('Y-m-01')),
-    'akhir' => (string) ($_GET['akhir'] ?? hariIni()),
+    'awal'  => teksInput($_GET['awal'] ?? date('Y-m-01')),
+    'akhir' => teksInput($_GET['akhir'] ?? hariIni()),
 ];
 
 // Laporan hanya dibuat setelah Admin menekan tombol Tampilkan.

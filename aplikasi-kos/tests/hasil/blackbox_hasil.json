@@ -1447,5 +1447,140 @@
   "ekspektasi": "Pesan 'belum terhubung', tanpa galat",
   "aktual": "Pesan akun belum terhubung",
   "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-01",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Nomor kamar dikirim sebagai array (nomor[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (nomor kamar 'Array')",
+  "aktual": "Jumlah baris 3->3; baris berisi 'Array' = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-02",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Tipe kamar dikirim sebagai array (tipe[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (tipe 'Array')",
+  "aktual": "Jumlah baris 3->3; baris berisi 'Array' = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-03",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Nama penghuni dikirim sebagai array (nama[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (nama 'Array')",
+  "aktual": "Jumlah baris 3->3; baris berisi 'Array' = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-04",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Alamat penghuni dikirim sebagai array (alamat[]=x)",
+  "ekspektasi": "Ditolak dengan pesan galat; tidak ada data berisi teks 'Array' (alamat 'Array')",
+  "aktual": "Jumlah baris 3->3; baris berisi 'Array' = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-05",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Keterangan pembayaran dikirim sebagai array (keterangan[]=x)",
+  "ekspektasi": "Tidak ada data berisi teks 'Array' (ditolak atau dikosongkan)",
+  "aktual": "Pembayaran 3->4; keterangan 'Array' = 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-06",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Penghuni pada transaksi sewa dikirim sebagai array (id_penghuni[]=1)",
+  "ekspektasi": "Ditolak dengan pesan galat, tidak ada sewa baru",
+  "aktual": "Sewa 2->2",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-07",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Pencarian penghuni dengan q[]=x pada URL",
+  "ekspektasi": "Halaman tampil normal; kolom pencarian tidak berisi 'Array'",
+  "aktual": "HTTP 200; tampil teks 'Array' = tidak",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-08",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Laporan pembayaran dengan awal[]=x pada URL",
+  "ekspektasi": "Ditolak dengan pesan galat periode",
+  "aktual": "HTTP 200; pesan galat tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-09",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Login dengan username dikirim sebagai array",
+  "ekspektasi": "Ditolak, tetap di halaman login",
+  "aktual": "URL akhir /login.php",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-10",
+  "teknik": "EP",
+  "fitur": "Perawatan Corrective",
+  "input": "Regresi: penghuni dengan isian normal",
+  "ekspektasi": "Tetap tersimpan setelah perbaikan",
+  "aktual": "Data normal tetap tersimpan",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-11",
+  "teknik": "UC",
+  "fitur": "Perawatan Perfective",
+  "input": "Admin membuka Dashboard pada data awal (1 sewa belum lunas, sisa 800.000)",
+  "ekspektasi": "Tampil tile 'Sewa Belum Lunas' = 1 dan 'Total Tunggakan' = Rp 800.000",
+  "aktual": "Sewa Belum Lunas dan Total Tunggakan tampil",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-12",
+  "teknik": "UC",
+  "fitur": "Perawatan Perfective",
+  "input": "Catat pembayaran sebagian 300.000 lalu buka Dashboard",
+  "ekspektasi": "Total Tunggakan turun menjadi Rp 500.000",
+  "aktual": "Tunggakan menjadi Rp 500.000",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-13",
+  "teknik": "UC",
+  "fitur": "Perawatan Perfective",
+  "input": "Lunasi sisa 500.000 lalu buka Dashboard",
+  "ekspektasi": "Total Tunggakan menjadi Rp 0",
+  "aktual": "Tunggakan Rp 0",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-14",
+  "teknik": "UC",
+  "fitur": "Perawatan Perfective",
+  "input": "Buat sewa baru (1 bulan, 1.200.000) tanpa bayar lalu buka Dashboard",
+  "ekspektasi": "Tunggakan = 800.000 + 1.200.000 = Rp 2.000.000",
+  "aktual": "Sewa baru Rp 1.200.000 ikut dihitung (total 2.000.000)",
+  "hasil": "PASS"
+ },
+ {
+  "kode": "BB-MN-15",
+  "teknik": "UC",
+  "fitur": "Perawatan Perfective",
+  "input": "Penghuni mencoba membuka Dashboard",
+  "ekspektasi": "Ditolak/dialihkan; angka tunggakan tidak bocor",
+  "aktual": "URL akhir /dashboard.php",
+  "hasil": "PASS"
  }
 ]

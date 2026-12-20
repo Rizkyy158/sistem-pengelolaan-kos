@@ -15,8 +15,8 @@ Teknologi: **PHP + MySQL** (sesuai SRS 2.4 dan 3.3), dijalankan dengan **XAMPP**
 | Peran    | Username      | Password     |
 |----------|---------------|--------------|
 | Admin    | admin         | admin123     |
-| Penghuni | budi.santoso  | budi123      |
-| Penghuni | siti.rahma    | siti123      |
+| Penghuni | budi.santoso  | penghuni123  |
+| Penghuni | siti.rahma    | penghuni123  |
 
 Ganti password ini jika dipakai di luar keperluan tugas.
 
