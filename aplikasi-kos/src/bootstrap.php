@@ -34,4 +34,12 @@ set_exception_handler(function (Throwable $galat): void {
     tampilkanHalamanGalat(MODE_DEBUG ? $galat->getMessage() : '');
 });
 
+// Header keamanan HTTP (temuan SQA-D1, ISO 25010 Security). Dikirim sebelum keluaran apa pun.
+if (!headers_sent()) {
+    header('X-Frame-Options: DENY');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'");
+}
+
 Sesi::mulai();
