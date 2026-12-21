@@ -1,39 +1,19 @@
-# Sistem Pengelolaan Data Penghuni dan Transaksi Sewa Kos
+# Pengujian (Tugas 12, diperbarui Tugas 14)
 
-Implementasi (Tugas 10 - Konstruksi dan Implementasi PL) berdasarkan SRS, Use Case,
-Activity/Sequence, State Machine, Class/Object, dan Deployment Diagram proyek.
-Teknologi: **PHP + MySQL** (sesuai SRS 2.4 dan 3.3), dijalankan dengan **XAMPP**.
+- `blackbox/jalankan_blackbox.py` : 176 test case (161 + 15 kasus perawatan BB-MN-01..15) black-box (HTTP). Butuh aplikasi di http://127.0.0.1:8080, server kedua di :8081 dengan password DB salah (untuk BB-HA-08), dan `mysql -uroot` untuk reset data.
+- `whitebox/` : 91 test PHPUnit (83 + 8 pada `PerawatanTest.php`) (butuh Xdebug untuk cakupan). Konfigurasi: `phpunit.xml`.
+- `hasil/` : keluaran nyata (JSON, cakupan, testdox, catatan temuan).
 
-## Cara menjalankan (XAMPP)
-1. Salin folder `aplikasi-kos` ke `C:\xampp\htdocs\`.
-2. Buka XAMPP Control Panel, jalankan **Apache** dan **MySQL**.
-3. Buka `http://localhost/phpmyadmin` > **Import** > pilih `database/db_kos.sql` > **Go**.
-4. Buka `http://localhost/aplikasi-kos/` di browser.
-5. Jika MySQL memakai password/user lain, ubah `config/koneksi.php`.
+Jalankan: `python3 tests/blackbox/jalankan_blackbox.py` dan
+`cd tests && XDEBUG_MODE=coverage phpunit -c phpunit.xml --coverage-text --path-coverage`.
+Variabel KOS_DB_USER / KOS_DB_PASS mengatur akun database.
 
-## Akun contoh
-| Peran    | Username      | Password     |
-|----------|---------------|--------------|
-| Admin    | admin         | admin123     |
-| Penghuni | budi.santoso  | penghuni123  |
-| Penghuni | siti.rahma    | penghuni123  |
+## SQA dengan UI/E2E Testing - Playwright (Tugas 15)
 
-Ganti password ini jika dipakai di luar keperluan tugas.
-
-## Struktur
-```
-aplikasi-kos/
-  index.php, login.php, logout.php          pintu masuk dan autentikasi
-  dashboard.php                             UI-02
-  kamar.php, penghuni.php                   UI-03 Data Master
-  sewa.php, pembayaran.php                  UI-04 Transaksi
-  laporan.php                               UI-05
-  halaman_penghuni.php                      UI-06
-  config/koneksi.php                        pengaturan database
-  database/db_kos.sql                       skema 5 tabel + data contoh
-  src/models/        User, Kamar, Penghuni, Sewa, Pembayaran   (Class Diagram)
-  src/controllers/   Auth, Dashboard, Kamar, Penghuni, Sewa, Pembayaran, Laporan (Sequence Diagram)
-  src/helpers/       Database, Sesi, Validator, fungsi_umum
-  views/layout.php                          kerangka tampilan dan menu
-  assets/style.css, script.js
-```
+- `e2e/jalankan_e2e.py` : 53 test case untuk 7 karakteristik ISO/IEC 25010 (modul `g_*.py` per karakteristik).
+  Maintainability tidak dicakup karena termasuk kategori Static Analysis, bukan UI/E2E.
+- Prasyarat: Python + `playwright` (Chromium), server utama `php -S 127.0.0.1:8080`, server password DB salah di :8081,
+  dan `php -S 127.0.0.1:8083 -t <folder induk>` dengan berkas `tests/e2e/kontrol_iframe.html` disalin ke folder induk (uji subfolder dan clickjacking).
+- Jalankan: `python3 tests/e2e/jalankan_e2e.py` (browser lain: `KOS_BROWSER=firefox` atau `webkit`).
+- Keluaran: `hasil/e2e_hasil.json`, `hasil/e2e_bukti/*.png`. `hasil/e2e_sebelum_perbaikan_header.json` adalah hasil
+  SC-07 dan SC-09 saat header keamanan sengaja dimatikan (kondisi sebelum SQA-D1).

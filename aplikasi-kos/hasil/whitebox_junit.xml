@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="" tests="91" assertions="352" errors="0" warnings="0" failures="0" skipped="0" time="2.097953">
+    <testsuite name="whitebox" tests="91" assertions="352" errors="0" warnings="0" failures="0" skipped="0" time="2.097953">
+      <testsuite name="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" tests="5" assertions="32" errors="0" warnings="0" failures="0" skipped="0" time="0.530011">
+        <testcase name="testUserLoginKombinasiKondisi" class="AuthUserTest" classname="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" line="9" assertions="5" time="0.165056"/>
+        <testcase name="testUserLainnya" class="AuthUserTest" classname="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" line="18" assertions="8" time="0.164761"/>
+        <testcase name="testValidasiLogin" class="AuthUserTest" classname="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" line="31" assertions="6" time="0.116074"/>
+        <testcase name="testValidasiLoginBerhasilDanTujuan" class="AuthUserTest" classname="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" line="44" assertions="8" time="0.068185"/>
+        <testcase name="testFungsiUmum" class="AuthUserTest" classname="AuthUserTest" file="/home/claude/aplikasi-kos/tests/whitebox/AuthUserTest.php" line="60" assertions="5" time="0.015934"/>
+      </testsuite>
+      <testsuite name="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" tests="10" assertions="39" errors="0" warnings="0" failures="0" skipped="0" time="0.182023">
+        <testcase name="testTambahBerhasil" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="18" assertions="3" time="0.023103"/>
+        <testcase name="testValidasiGagalTidakMenyimpan" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="25" assertions="4" time="0.020496"/>
+        <testcase name="testValidasiNomorGandaTambahDanUbah" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="33" assertions="7" time="0.015821"/>
+        <testcase name="testUbahIdTidakAda" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="43" assertions="2" time="0.014203"/>
+        <testcase name="testUbahTanpaPerubahanStatus" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="49" assertions="3" time="0.021622"/>
+        <testcase name="testUbahStatusKamarTersedia" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="56" assertions="3" time="0.020288"/>
+        <testcase name="testUbahStatusKamarYangDisewaDitolak" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="63" assertions="3" time="0.021121"/>
+        <testcase name="testUbahKamarDisewaTanpaMengubahStatusBoleh" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="70" assertions="2" time="0.015054"/>
+        <testcase name="testModelKamar" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="76" assertions="9" time="0.015430"/>
+        <testcase name="testGetDataForm" class="KamarControllerTest" classname="KamarControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/KamarControllerTest.php" line="90" assertions="3" time="0.014885"/>
+      </testsuite>
+      <testsuite name="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" tests="9" assertions="40" errors="0" warnings="0" failures="0" skipped="0" time="0.150987">
+        <testcase name="testBayarBerhasilBelumLunas" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="10" assertions="4" time="0.015207"/>
+        <testcase name="testBayarMenjadiLunas" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="18" assertions="2" time="0.014672"/>
+        <testcase name="testValidasiSetiapCabang" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="23" assertions="8" time="0.020942"/>
+        <testcase name="testRiwayatDanStatusPenghuni" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="34" assertions="7" time="0.016202"/>
+        <testcase name="testModelPembayaran" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="46" assertions="4" time="0.015167"/>
+        <testcase name="testLaporanPenghuni" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="54" assertions="3" time="0.016084"/>
+        <testcase name="testLaporanPembayaran" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="61" assertions="4" time="0.015463"/>
+        <testcase name="testLaporanPembayaranTanggalTidakValid" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="69" assertions="5" time="0.021397"/>
+        <testcase name="testLaporanJenisTidakValid" class="PembayaranLaporanTest" classname="PembayaranLaporanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PembayaranLaporanTest.php" line="78" assertions="3" time="0.015853"/>
+      </testsuite>
+      <testsuite name="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" tests="12" assertions="56" errors="0" warnings="0" failures="0" skipped="0" time="0.406587">
+        <testcase name="testTambahTanpaAkun" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="19" assertions="3" time="0.023425"/>
+        <testcase name="testTambahDenganAkun" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="26" assertions="3" time="0.072037"/>
+        <testcase name="testValidasiAkunSemuaCabang" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="33" assertions="6" time="0.017090"/>
+        <testcase name="testValidasiDataPokok" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="43" assertions="7" time="0.015535"/>
+        <testcase name="testUbahIdTidakAda" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="54" assertions="2" time="0.015332"/>
+        <testcase name="testUbahPenghuniTanpaAkunDanDenganAkun" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="59" assertions="5" time="0.080271"/>
+        <testcase name="testUbahPenghuniBerakunTanpaDanDenganPasswordBaru" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="71" assertions="3" time="0.088449"/>
+        <testcase name="testNikGandaMencegahPembuatanAkun" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="81" assertions="3" time="0.026407"/>
+        <testcase name="testPencarian" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="89" assertions="9" time="0.016342"/>
+        <testcase name="testPencarianKarakterKhususYangAdaDiData" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="102" assertions="3" time="0.021507"/>
+        <testcase name="testGetDataForm" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="109" assertions="6" time="0.015899"/>
+        <testcase name="testModelPenghuni" class="PenghuniControllerTest" classname="PenghuniControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/PenghuniControllerTest.php" line="120" assertions="6" time="0.014293"/>
+      </testsuite>
+      <testsuite name="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" tests="8" assertions="27" errors="0" warnings="0" failures="0" skipped="0" time="0.113724">
+        <testcase name="testTeksInputSkalarDanNonSkalar" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="5" assertions="6" time="0.013502"/>
+        <testcase name="testEscapeNonSkalar" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="14" assertions="4" time="0.013969"/>
+        <testcase name="testBersihkanInputArray" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="21" assertions="2" time="0.013849"/>
+        <testcase name="testValidatorArrayDianggapKosong" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="26" assertions="2" time="0.013616"/>
+        <testcase name="testKamarArrayDitolakTidakTersimpan" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="32" assertions="4" time="0.014594"/>
+        <testcase name="testTunggakanDashboard" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="41" assertions="3" time="0.014601"/>
+        <testcase name="testTunggakanBerubahSetelahPelunasan" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="48" assertions="3" time="0.014322"/>
+        <testcase name="testTunggakanSebagian" class="PerawatanTest" classname="PerawatanTest" file="/home/claude/aplikasi-kos/tests/whitebox/PerawatanTest.php" line="56" assertions="3" time="0.015271"/>
+      </testsuite>
+      <testsuite name="SesiDashboardTest" file="/home/claude/aplikasi-kos/tests/whitebox/SesiDashboardTest.php" tests="4" assertions="23" errors="0" warnings="0" failures="0" skipped="0" time="0.119543">
+        <testcase name="testSesiTokenFlashDanPeran" class="SesiDashboardTest" classname="SesiDashboardTest" file="/home/claude/aplikasi-kos/tests/whitebox/SesiDashboardTest.php" line="7" assertions="12" time="0.069264"/>
+        <testcase name="testVerifikasiCsrfTokenBenar" class="SesiDashboardTest" classname="SesiDashboardTest" file="/home/claude/aplikasi-kos/tests/whitebox/SesiDashboardTest.php" line="35" assertions="2" time="0.018734"/>
+        <testcase name="testDashboard" class="SesiDashboardTest" classname="SesiDashboardTest" file="/home/claude/aplikasi-kos/tests/whitebox/SesiDashboardTest.php" line="44" assertions="4" time="0.016136"/>
+        <testcase name="testGetterModel" class="SesiDashboardTest" classname="SesiDashboardTest" file="/home/claude/aplikasi-kos/tests/whitebox/SesiDashboardTest.php" line="52" assertions="5" time="0.015408"/>
+      </testsuite>
+      <testsuite name="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" tests="18" assertions="58" errors="0" warnings="0" failures="0" skipped="0" time="0.345362">
+        <testcase name="testValidasiSemuaValid" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="19" assertions="2" time="0.014618"/>
+        <testcase name="testValidasiPenghuniKosongDanTidakAda" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="24" assertions="3" time="0.014211"/>
+        <testcase name="testValidasiKamarDanTanggal" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="30" assertions="4" time="0.014507"/>
+        <testcase name="testValidasiUrutanTanggal" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="37" assertions="4" time="0.015038"/>
+        <testcase name="testSimpanSewaBerhasil" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="46" assertions="4" time="0.026825"/>
+        <testcase name="testSimpanSewaDitolakValidasi" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="54" assertions="3" time="0.014024"/>
+        <testcase name="testSimpanSewaKamarTidakAda" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="61" assertions="3" time="0.020612"/>
+        <testsuite name="SewaControllerTest::testSimpanSewaKamarTidakTersedia" tests="2" assertions="8" errors="0" warnings="0" failures="0" skipped="0" time="0.051945">
+          <testcase name="testSimpanSewaKamarTidakTersedia with data set &quot;Terisi&quot;" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="69" assertions="4" time="0.025672"/>
+          <testcase name="testSimpanSewaKamarTidakTersedia with data set &quot;Perbaikan&quot;" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="69" assertions="4" time="0.026273"/>
+        </testsuite>
+        <testcase name="testSimpanSewaTotalMelebihiBatas" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="83" assertions="4" time="0.026014"/>
+        <testcase name="testSimpanSewaTotalTepatDiBatasMasihDiterima" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="92" assertions="2" time="0.021003"/>
+        <testcase name="testSimpanSewaPelanggaranUniqueBr01" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="100" assertions="3" time="0.023649"/>
+        <testcase name="testCheckoutBerhasil" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="111" assertions="4" time="0.027829"/>
+        <testcase name="testCheckoutTidakAda" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="119" assertions="2" time="0.014301"/>
+        <testcase name="testCheckoutSudahSelesai" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="124" assertions="3" time="0.015324"/>
+        <testcase name="testGetDataSewaMilikSendiri" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="133" assertions="3" time="0.016257"/>
+        <testcase name="testGetDataSewaTanpaPenghuni" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="140" assertions="3" time="0.014581"/>
+        <testcase name="testGetDataFormDanDaftar" class="SewaControllerTest" classname="SewaControllerTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaControllerTest.php" line="147" assertions="3" time="0.014626"/>
+      </testsuite>
+      <testsuite name="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" tests="16" assertions="41" errors="0" warnings="0" failures="0" skipped="0" time="0.249258">
+        <testsuite name="SewaModelTest::testHitungTotal" tests="6" assertions="12" errors="0" warnings="0" failures="0" skipped="0" time="0.088571">
+          <testcase name="testHitungTotal with data set &quot;cabang d&gt;0 false: tepat 3 bulan&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.014499"/>
+          <testcase name="testHitungTotal with data set &quot;cabang d&gt;0 true: 1 bulan + 1 hari&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.016035"/>
+          <testcase name="testHitungTotal with data set &quot;max(1,..): selisih 0 bulan -&gt; 1&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.014445"/>
+          <testcase name="testHitungTotal with data set &quot;kurang dari sebulan (hari saja)&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.014311"/>
+          <testcase name="testHitungTotal with data set &quot;lebih dari setahun (y*12)&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.014272"/>
+          <testcase name="testHitungTotal with data set &quot;tanggal tidak ada di bulan tujuan&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="14" assertions="2" time="0.015009"/>
+        </testsuite>
+        <testsuite name="SewaModelTest::testTentukanStatusBayar" tests="4" assertions="8" errors="0" warnings="0" failures="0" skipped="0" time="0.057707">
+          <testcase name="testTentukanStatusBayar with data set &quot;bayar &lt; total (kondisi false)&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="32" assertions="2" time="0.014746"/>
+          <testcase name="testTentukanStatusBayar with data set &quot;bayar = total (batas, true)&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="32" assertions="2" time="0.014319"/>
+          <testcase name="testTentukanStatusBayar with data set &quot;bayar &gt; total (true)&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="32" assertions="2" time="0.014522"/>
+          <testcase name="testTentukanStatusBayar with data set &quot;belum bayar sama sekali&quot;" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="32" assertions="2" time="0.014120"/>
+        </testsuite>
+        <testcase name="testGetStatusBayarDariDatabase" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="47" assertions="4" time="0.015519"/>
+        <testcase name="testGetStatusBayarTanpaPembayaranMemakaiCoalesce" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="54" assertions="2" time="0.022838"/>
+        <testcase name="testKamarPunyaSewaAktif" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="60" assertions="3" time="0.014686"/>
+        <testcase name="testCheckOut" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="66" assertions="4" time="0.014534"/>
+        <testcase name="testCariByIdDanDetail" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="73" assertions="5" time="0.015413"/>
+        <testcase name="testBuatSewaMemakaiTotalDariData" class="SewaModelTest" classname="SewaModelTest" file="/home/claude/aplikasi-kos/tests/whitebox/SewaModelTest.php" line="81" assertions="3" time="0.019989"/>
+      </testsuite>
+      <testsuite name="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" tests="9" assertions="36" errors="0" warnings="0" failures="0" skipped="0" time="0.000458">
+        <testcase name="testWajibKosongDanTerisi" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="12" assertions="3" time="0.000073"/>
+        <testcase name="testSatuFieldHanyaSatuPesan" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="19" assertions="1" time="0.000026"/>
+        <testcase name="testPanjangMinDanMaks" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="25" assertions="6" time="0.000056"/>
+        <testcase name="testDigit" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="35" assertions="5" time="0.000109"/>
+        <testcase name="testAngkaPositif" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="44" assertions="7" time="0.000051"/>
+        <testcase name="testPilihan" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="56" assertions="3" time="0.000030"/>
+        <testcase name="testTanggal" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="64" assertions="5" time="0.000058"/>
+        <testcase name="testUsername" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="74" assertions="4" time="0.000032"/>
+        <testcase name="testTolakJika" class="ValidatorTest" classname="ValidatorTest" file="/home/claude/aplikasi-kos/tests/whitebox/ValidatorTest.php" line="83" assertions="2" time="0.000022"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

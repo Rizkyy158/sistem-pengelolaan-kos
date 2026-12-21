@@ -1,0 +1,114 @@
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
+Auth User
+ ✔ User login kombinasi kondisi
+ ✔ User lainnya
+ ✔ Validasi login
+ ✔ Validasi login berhasil dan tujuan
+ ✔ Fungsi umum
+
+Kamar Controller
+ ✔ Tambah berhasil
+ ✔ Validasi gagal tidak menyimpan
+ ✔ Validasi nomor ganda tambah dan ubah
+ ✔ Ubah id tidak ada
+ ✔ Ubah tanpa perubahan status
+ ✔ Ubah status kamar tersedia
+ ✔ Ubah status kamar yang disewa ditolak
+ ✔ Ubah kamar disewa tanpa mengubah status boleh
+ ✔ Model kamar
+ ✔ Get data form
+
+Pembayaran Laporan
+ ✔ Bayar berhasil belum lunas
+ ✔ Bayar menjadi lunas
+ ✔ Validasi setiap cabang
+ ✔ Riwayat dan status penghuni
+ ✔ Model pembayaran
+ ✔ Laporan penghuni
+ ✔ Laporan pembayaran
+ ✔ Laporan pembayaran tanggal tidak valid
+ ✔ Laporan jenis tidak valid
+
+Penghuni Controller
+ ✔ Tambah tanpa akun
+ ✔ Tambah dengan akun
+ ✔ Validasi akun semua cabang
+ ✔ Validasi data pokok
+ ✔ Ubah id tidak ada
+ ✔ Ubah penghuni tanpa akun dan dengan akun
+ ✔ Ubah penghuni berakun tanpa dan dengan password baru
+ ✔ Nik ganda mencegah pembuatan akun
+ ✔ Pencarian
+ ✔ Pencarian karakter khusus yang ada di data
+ ✔ Get data form
+ ✔ Model penghuni
+
+Perawatan
+ ✔ Teks input skalar dan non skalar
+ ✔ Escape non skalar
+ ✔ Bersihkan input array
+ ✔ Validator array dianggap kosong
+ ✔ Kamar array ditolak tidak tersimpan
+ ✔ Tunggakan dashboard
+ ✔ Tunggakan berubah setelah pelunasan
+ ✔ Tunggakan sebagian
+
+Sesi Dashboard
+ ✔ Sesi token flash dan peran
+ ✔ Verifikasi csrf token benar
+ ✔ Dashboard
+ ✔ Getter model
+
+Sewa Controller
+ ✔ Validasi semua valid
+ ✔ Validasi penghuni kosong dan tidak ada
+ ✔ Validasi kamar dan tanggal
+ ✔ Validasi urutan tanggal
+ ✔ Simpan sewa berhasil
+ ✔ Simpan sewa ditolak validasi
+ ✔ Simpan sewa kamar tidak ada
+ ✔ Simpan sewa kamar tidak tersedia with data set "Terisi"
+ ✔ Simpan sewa kamar tidak tersedia with data set "Perbaikan"
+ ✔ Simpan sewa total melebihi batas
+ ✔ Simpan sewa total tepat di batas masih diterima
+ ✔ Simpan sewa pelanggaran unique br 01
+ ✔ Checkout berhasil
+ ✔ Checkout tidak ada
+ ✔ Checkout sudah selesai
+ ✔ Get data sewa milik sendiri
+ ✔ Get data sewa tanpa penghuni
+ ✔ Get data form dan daftar
+
+Sewa Model
+ ✔ Hitung total with data set "cabang d>0 false: tepat 3 bulan"
+ ✔ Hitung total with data set "cabang d>0 true: 1 bulan + 1 hari"
+ ✔ Hitung total with data set "max(1,..): selisih 0 bulan -> 1"
+ ✔ Hitung total with data set "kurang dari sebulan (hari saja)"
+ ✔ Hitung total with data set "lebih dari setahun (y*12)"
+ ✔ Hitung total with data set "tanggal tidak ada di bulan tujuan"
+ ✔ Tentukan status bayar with data set "bayar < total (kondisi false)"
+ ✔ Tentukan status bayar with data set "bayar = total (batas, true)"
+ ✔ Tentukan status bayar with data set "bayar > total (true)"
+ ✔ Tentukan status bayar with data set "belum bayar sama sekali"
+ ✔ Get status bayar dari database
+ ✔ Get status bayar tanpa pembayaran memakai coalesce
+ ✔ Kamar punya sewa aktif
+ ✔ Check out
+ ✔ Cari by id dan detail
+ ✔ Buat sewa memakai total dari data
+
+Validator
+ ✔ Wajib kosong dan terisi
+ ✔ Satu field hanya satu pesan
+ ✔ Panjang min dan maks
+ ✔ Digit
+ ✔ Angka positif
+ ✔ Pilihan
+ ✔ Tanggal
+ ✔ Username
+ ✔ Tolak jika
+
+Time: 00:02.232, Memory: 6.00 MB
+
+OK (91 tests, 352 assertions)

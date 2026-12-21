@@ -1,0 +1,30 @@
+[
+ {
+  "id": "SC-07",
+  "karakteristik": "Security",
+  "sub": "Integrity",
+  "deskripsi": "Clickjacking: halaman aplikasi tidak dapat ditanam di iframe situs lain",
+  "precondition": "Login Admin; halaman kontrol statis di server lain",
+  "langkah": "Tanam 2 iframe: halaman kontrol dan /kamar.php",
+  "data": "-",
+  "expected": "Kontrol tampil; iframe aplikasi diblokir (X-Frame-Options/CSP)",
+  "actual": "Iframe kontrol tampil=True (harness valid); iframe aplikasi: terbuka",
+  "status": "Fail",
+  "detik": 1.8,
+  "bukti": true
+ },
+ {
+  "id": "SC-09",
+  "karakteristik": "Security",
+  "sub": "Integrity",
+  "deskripsi": "Header keamanan HTTP terpasang pada respons halaman",
+  "precondition": "-",
+  "langkah": "Baca header respons /login.php",
+  "data": "-",
+  "expected": "X-Frame-Options, X-Content-Type-Options, CSP, Referrer-Policy",
+  "actual": "Header: x-frame-options=tidak ada, x-content-type-options=tidak ada, content-security-policy=tidak ada, referrer-policy=tidak ada",
+  "status": "Fail",
+  "detik": 0.1,
+  "bukti": false
+ }
+]

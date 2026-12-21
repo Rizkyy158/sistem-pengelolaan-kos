@@ -2,6 +2,24 @@
 
 Format mengikuti Keep a Changelog; versi memakai Semantic Versioning (MAJOR.MINOR.PATCH).
 
+## [1.1.1] - 2026-12-20  (Tugas 15: SQA dengan UI/E2E Testing, Playwright)
+
+### Security
+- SQA-D1: header keamanan HTTP ditambahkan di `src/bootstrap.php` (X-Frame-Options, X-Content-Type-Options,
+  Referrer-Policy, Content-Security-Policy). Ditemukan oleh SC-07 (clickjacking) dan SC-09.
+- SQA-D3: `.htaccess` baru untuk menolak akses browser ke folder internal (database, tests, src, config, views)
+  dan berkas .sql/.md/.json. Berlaku di Apache/XAMPP; belum diverifikasi di Apache (SC-14 masih gagal di php -S).
+
+### Documentation
+- README memuat persyaratan lingkungan (PHP 8.x, MariaDB 10.11, browser yang diuji).
+
+### Added
+- 53 test case Playwright (UI/E2E) berbasis ISO/IEC 25010 di `tests/e2e/`; hasil di `tests/hasil/e2e_hasil.json`
+  dan tangkapan layar bukti di `tests/hasil/e2e_bukti/`.
+
+### Known issues (Open)
+- SQA-D2: belum ada pembatasan percobaan login (brute force), ditemukan oleh SC-13.
+
 ## [1.1.0] - 2026-12-20  (Tugas 14: Perawatan Perangkat Lunak)
 
 ### Fixed (Corrective)
