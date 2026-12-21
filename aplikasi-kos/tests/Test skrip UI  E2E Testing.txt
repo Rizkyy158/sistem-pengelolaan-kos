@@ -1,0 +1,31 @@
+Test skrip UI / E2E Testing (Playwright)
+--Tab 1 — Server aplikasi utama (:8080):
+
+DOS
+cd C:\laragon\www\aplikasi-kos
+php -S 127.0.0.1:8080
+
+--Tab 2 — Server simulasi DB mati/salah (:8081, untuk RL-02):
+
+DOS
+cd C:\laragon\www\aplikasi-kos
+set KOS_DB_PASS=passwordsalah&& php -S 127.0.0.1:8081
+
+--Tab 3 — Server folder induk (:8083, untuk uji subfolder PT-01 & halaman iframe beda origin SC-07):
+
+DOS
+cd C:\laragon\www\aplikasi-kos
+php -S 127.0.0.1:8083 -t ..
+Biarkan ketiga tab tersebut tetap menyala.
+
+--Tab 4 RUN
+cd C:\laragon\www\aplikasi-kos
+python tests\e2e\jalankan_e2e.py 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Cara Cek Ulang SC-14 di Apache (Folder aplikasi-kos)
+
+python -c "from playwright.sync_api import sync_playwright; urls=['/database/db_kos.sql','/tests/README.md','/CHANGELOG.md']; p=sync_playwright().start(); ctx=p.request.new_context(); [print(u, '->', ctx.get('http://localhost/aplikasi-kos'+u).status) for u in urls]; ctx.dispose(); p.stop()"
+
+(Kalau ketiganya mencetak 403, artinya di mata Playwright sendiri .htaccess sudah terbukti memblokir saat lewat Apache.)
